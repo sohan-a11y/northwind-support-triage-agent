@@ -3,7 +3,7 @@
 
     python run.py --input data/tickets.json --output results/results.json
 
-See README.md for flags. Requires OPENCODE_API_KEY in the environment (or .env).
+See README.md for flags. Requires LLM_API_KEY (or OPENCODE_API_KEY) in the environment or .env.
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ async def main_async(a: argparse.Namespace) -> int:
         print("No valid tickets in input.", file=sys.stderr)
         return 2
     if not s.api_key:
-        print("OPENCODE_API_KEY is not set (export it or put it in .env).", file=sys.stderr)
+        print("LLM_API_KEY is not set (set it in your environment or in .env; see README).", file=sys.stderr)
         return 2
 
     pipe = Pipeline(s)
@@ -111,6 +111,9 @@ async def main_async(a: argparse.Namespace) -> int:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # never crash on a non-UTF-8 console (e.g. Windows cp1252)
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     sys.exit(asyncio.run(main_async(parser().parse_args())))
 
 

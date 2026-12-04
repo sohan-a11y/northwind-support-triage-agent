@@ -8,20 +8,67 @@ An LLM pipeline that classifies every support ticket on the 4-field taxonomy, dr
 python run.py --input new_tickets.json --output results/new_results.json
 ```
 
-## Setup (about 2 minutes)
+## Setup (about 2 minutes, Python 3.11+)
+
+**macOS / Linux**
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate      # Python 3.11+
-pip install -r requirements-dev.txt                      # includes requirements-ml.txt (fastembed, CPU-only)
-cp .env.example .env                                     # then set OPENCODE_API_KEY=... (never commit .env)
-pytest -q                                                # 38 offline tests, no key needed
-python run.py --input data/tickets.json                  # full run: results/results.json + results.csv
-python eval.py --runs 3                                  # accuracy, consistency, calibration, drafts, adversarial checks
-python eval_retrieval.py                                 # BM25 vs dense vs hybrid, incl. a de/es/hi stress test (no API calls)
-uvicorn server:app --port 8000                           # optional: HTTP API + demo UI at http://localhost:8000
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt           # includes fastembed (CPU-only embeddings)
+cp .env.example .env                          # then put your key in .env (never commit it)
+pytest -q                                     # 43 offline tests, no key needed
+python run.py --input data/tickets.json       # full run -> results/results.json + .csv
 ```
 
-The only secret is `OPENCODE_API_KEY`, read from the environment (or a git-ignored `.env`). The LLM is **Reflection Beam** (`beam-contributor`) on OpenCode Go's OpenAI-compatible endpoint; any OpenAI-compatible model works via `PRIMARY_MODEL` / `LLM_BASE_URL`.
+**Windows (PowerShell)**
+
+```powershell
+py -3.12 -m venv .venv; .\.venv\Scripts\Activate.ps1
+# if activation is blocked: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+pip install -r requirements-dev.txt
+Copy-Item .env.example .env                   # then put your key in .env
+pytest -q
+python run.py --input data\tickets.json
+```
+
+Then, on either OS:
+
+```bash
+python eval.py --runs 3          # accuracy, consistency, calibration, drafts, adversarial checks
+python eval_retrieval.py         # BM25 vs dense vs hybrid, incl. a de/es/hi stress test (no API calls)
+uvicorn server:app --port 8000   # optional: HTTP API + demo UI at http://localhost:8000
+```
+
+## Run with your own key / model
+
+The model is configured by three environment variables (in `.env` or your shell); nothing else in the code is provider-specific.
+
+| variable | default |
+|---|---|
+| `LLM_API_KEY` | *(required; `OPENCODE_API_KEY` also accepted)* |
+| `LLM_BASE_URL` | `https://opencode.ai/inference/go/openai/v1` |
+| `PRIMARY_MODEL` | `beam-contributor` (Reflection Beam) |
+
+**Default, OpenCode Go + Beam ($0).** Create a key at opencode.ai and set `LLM_API_KEY`. Beam trains on request data, so OpenCode only serves it after you opt in under *console → settings → privacy*. This repo redacts card numbers, credentials and contact details locally before any call, but don't send real customer data to a training endpoint.
+
+**Any OpenAI-compatible API**, for example OpenAI itself:
+
+```bash
+LLM_API_KEY=sk-...  LLM_BASE_URL=https://api.openai.com/v1  PRIMARY_MODEL=gpt-4.1-mini  python run.py --input data/tickets.json
+```
+
+**A local model with Ollama** (no key, nothing leaves the machine):
+
+```bash
+ollama pull qwen2.5:7b
+LLM_API_KEY=ollama  LLM_BASE_URL=http://localhost:11434/v1  PRIMARY_MODEL=qwen2.5:7b  python run.py --input data/tickets.json --samples 1
+```
+
+On Windows set the variables first, e.g. `$env:LLM_BASE_URL="http://localhost:11434/v1"`, or put them in `.env`.
+
+*Tested:* the local path was run end to end through these same variables against a llama.cpp server (the engine Ollama wraps) on port 11434 with Qwen2.5-3B on CPU. It answers strict JSON-Schema requests with an error, so the client fell back to JSON mode automatically and both tickets were triaged. The card number in T-1036 was redacted before the call, and the 3B model's weaker label on T-1038 sent it to a human rather than to the customer. Expect about 3 minutes per call on a laptop CPU at this prompt size; use a GPU or a hosted model for full runs.
+
+If a provider rejects strict JSON-Schema output, the client automatically falls back to JSON mode and then to prompt-only JSON, and still validates every response. Smaller local models will be less accurate than Beam; the guardrails, policy rules and fail-closed routing still apply.
 
 Input: `.json` (list or `{"tickets": [...]}`), `.jsonl` or `.csv` with the `tickets.json` fields. Malformed, empty or duplicate records are reported and skipped, never fatal.
 
@@ -99,6 +146,6 @@ Offline, no LLM calls. 25 tickets with hand-labelled gold KB sections (`data/ret
 ## Deploy
 
 * **VM (Oracle, 2 OCPU / 12 GB)**: `git clone … && cd … && cp .env.example .env` (set the key), then `bash deploy/setup_vm.sh` (venv, embedding model download, systemd unit). Or `docker build -t triage . && docker run --env-file .env -p 8000:8000 triage`.
-* **Vercel**: `server.py` is a standard FastAPI app. Set `OPENCODE_API_KEY` as a project env var; the cache uses `/tmp` there. The serverless bundle skips `fastembed`, so retrieval runs BM25-only there (`/api/health` reports the mode); the VM and Docker image run full hybrid.
+* **Vercel**: `server.py` is a standard FastAPI app. Set `LLM_API_KEY` (or `OPENCODE_API_KEY`) as a project env var; the cache uses `/tmp` there. The serverless bundle skips `fastembed`, so retrieval runs BM25-only there (`/api/health` reports the mode); the VM and Docker image run full hybrid.
 
 See `WRITEUP.md` for the design tradeoffs, scaling and cost notes, and `docs/WALKTHROUGH.md` for the Round 2 script.

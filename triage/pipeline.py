@@ -80,14 +80,16 @@ class Pipeline:
             metas.append(r[1])
         return votes, metas
 
-    async def _draft(self, t: Ticket, subj: str, body: str, tri: TriageLLM, area: str) -> tuple[DraftLLM, list[dict], Any]:
+    async def _draft(self, t: Ticket, subj: str, body: str, tri: TriageLLM, area: str,
+                     votes: list[TriageLLM] | None = None) -> tuple[DraftLLM, list[dict], Any]:
         if self.s.retrieval_mode == "full_kb":
             secs = self.kb.all_sections()
         else:
-            # lexical leg: the model's English rewrite (exact codes, UI labels);
+            # lexical leg: the model's English rewrites, one per self-consistency sample, so the
+            # context doesn't hinge on one sample's wording (exact codes, UI labels);
             # dense leg: the customer's own words, in their own language.
-            secs = docs_to_dicts(self.retriever.search(f"{tri.kb_query} {subj}", f"{subj}\n{body}", area=area,
-                                                       k=self.s.top_k))
+            queries = [f"{v.kb_query} {subj}" for v in (votes or [tri])]
+            secs = docs_to_dicts(self.retriever.search(queries, f"{subj}\n{body}", area=area, k=self.s.top_k))
         user = (self._sections_block(secs) + "\n\n" + self._ticket_block(t, subj, body) +
                 f"\n\nlanguage: {tri.language}\nWrite the reply.")
         msgs = to_dicts(self.prompts.draft.format_messages(user=user))
@@ -139,6 +141,10 @@ class Pipeline:
             flags.append("churn_risk")
         if "p0_signal" in flags and labels["priority"] != "P0":
             flags.append("deterministic_p0_signal_disagrees")
+        if ("deadline_signal" in flags and labels["priority"] in ("P2", "P3")
+                and labels["category"] not in ("how_to_question", "feature_request")):
+            # a dated business deadline on a problem usually means P1: a person confirms severity
+            flags.append("deadline_signal_disagrees")
         labels, pol = policy.apply_policy(labels, primary, flags)
         overrides += pol
 
@@ -147,7 +153,8 @@ class Pipeline:
         verification_ok: bool | None = None
         if labels["deflectable"] == "yes":
             try:
-                d, secs, _ = await self._draft(t, g.redacted_subject, g.redacted_body, primary, labels["product_area"])
+                d, secs, _ = await self._draft(t, g.redacted_subject, g.redacted_body, primary, labels["product_area"],
+                                               votes)
                 ctx = "\n".join(s["text"] for s in secs)
                 det = check_draft(d.reply, ctx, f"{g.redacted_subject}\n{g.redacted_body}")
                 judge = None
@@ -209,6 +216,7 @@ class Pipeline:
             telemetry={"latency_ms": int((time.perf_counter() - t0) * 1000),
                        "models": sorted({m.model for m in metas}), "cache_hits": sum(m.cache_hit for m in metas),
                        "sla_first_response": policy.SLA[labels["priority"]], "kb_query": primary.kb_query,
+                       "kb_queries": sorted({v.kb_query for v in votes}),
                        "retrieval": self.retrieval_label,
                        "redactions": g.findings, "injection_hits": g.injection_hits},
         )

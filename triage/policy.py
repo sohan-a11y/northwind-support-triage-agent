@@ -16,7 +16,8 @@ POLICY_VERSION = "policy-v1"
 NON_DEFLECTABLE_CATEGORIES = {"bug_defect", "data_issue", "billing_contract", "feature_request",
                               "security_privacy", "other"}
 HARD_REVIEW_FLAGS = {"pci_data_in_ticket", "credential_in_ticket", "prompt_injection_suspected",
-                     "model_detected_injection", "deterministic_p0_signal_disagrees"}
+                     "model_detected_injection", "deterministic_p0_signal_disagrees",
+                     "deadline_signal_disagrees"}
 
 SLA = {"P0": "15 minutes, 24/7", "P1": "2 hours", "P2": "1 business day", "P3": "3 business days"}
 

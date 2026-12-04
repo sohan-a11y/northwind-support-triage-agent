@@ -1,7 +1,7 @@
 # Round 2 walkthrough script (10-15 min) + live-extension playbook
 
 ## 0. Before the call (5 min)
-- `source .venv/bin/activate && pytest -q` (38 green, offline).
+- `source .venv/bin/activate && pytest -q` (43 green, offline).
 - `python run.py --input data/tickets.json --samples 1 --no-cache` once to warm the provider. Keep `results/eval/eval_report.md` open.
 - Have open: `triage/pipeline.py` (the flow), `triage/policy.py` (rules), `prompts/triage_system.md`.
 
@@ -34,7 +34,7 @@ Open `results/eval/eval_report.md`: gold accuracy, false deflections (target 0),
 | Detect another PII type (SSN, IBAN) | Regex + test in `guard.py` (IBAN exists). |
 | Summarise for the agent / suggested macro | New Pydantic schema + one `llm.structured` call; it inherits retries, repair and telemetry for free. |
 | Batch output as CSV only / different file | `io.write_outputs`. |
-| Swap model | `PRIMARY_MODEL=...` or `--model`. Optional `FALLBACK_MODELS` chain (off by user decision). |
+| Swap model / provider by env | `LLM_API_KEY`, `LLM_BASE_URL`, `PRIMARY_MODEL` (README: OpenAI, Ollama examples) or `--model`. Optional `FALLBACK_MODELS` chain (off by user decision). |
 | Swap provider (Azure OpenAI, Bedrock, Vertex, local vLLM/Ollama) | Return a different LangChain `BaseChatModel` from `LLMClient._chat()`; retries, breaker, repair and telemetry stay as they are. |
 | Hosted vector DB (pgvector, Qdrant, OpenSearch) | Replace `InMemoryVectorStore` in `DenseRetriever.build` with the LangChain store; the fusion and the pipeline don't change. |
 | Different embedding model / reranker | `EMBED_MODEL=...` (any fastembed model), or add a reranking step after `HybridRetriever.search`. Rerun `eval_retrieval.py` to compare. |

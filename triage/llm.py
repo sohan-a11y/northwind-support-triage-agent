@@ -41,6 +41,7 @@ EFFORT_SUPPORT = {
     "hy4-flash": {"none", "high"},
     "beam-contributor": {"low", "medium", "high", "xhigh", "max"},
 }
+QUOTA_WAIT_S = 120  # a 429 asking us to wait longer than this is treated as quota exhaustion
 RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
 
 
@@ -208,7 +209,8 @@ class LLMClient:
         if model not in self._chats:
             self._chats[model] = ChatOpenAI(
                 model=model, base_url=self.s.base_url.rstrip("/"), api_key=self.s.api_key or "missing",
-                default_headers={"x-opencode-session": self.s.session_id}, max_retries=0,
+                default_headers={"x-opencode-session": self.s.session_id} if "opencode.ai" in self.s.base_url else None,
+                max_retries=0,
                 timeout=self.s.read_timeout_s, http_async_client=self.http, stream_usage=False,
                 http_socket_options=())
         return self._chats[model]
@@ -234,6 +236,13 @@ class LLMClient:
 
     def circuit_state(self) -> dict[str, str]:
         return {m: ("open" if not self._available(m) else "closed") for m in self.s.models}
+
+    @staticmethod
+    def _retry_after(value: str | None) -> float | None:
+        try:
+            return float(value) if value else None
+        except ValueError:
+            return None
 
     @staticmethod
     def _backoff(attempt: int, retry_after: str | None) -> float:
@@ -282,7 +291,8 @@ class LLMClient:
             # Every circuit is open: wait for the earliest half-open probe instead of failing
             # the whole batch instantly (bounded by the cooldown).
             wait = min(self._open_until.get(m, 0.0) for m in self.s.models) - time.monotonic()
-            await asyncio.sleep(max(0.0, min(wait, self.s.circuit_cooldown_s)))
+            if wait <= self.s.circuit_cooldown_s:  # a long open (quota exhausted) fails fast instead
+                await asyncio.sleep(max(0.0, wait))
         for i, model in enumerate(self.s.models):
             if not self._available(model):
                 last_err = RuntimeError(f"circuit open for {model}")
@@ -317,7 +327,7 @@ class LLMClient:
 
     async def _call_model(self, model, messages, schema_model, temperature, max_tokens) -> tuple[BaseModel, CallMeta]:
         if not self.s.api_key:
-            raise LLMAuthError("OPENCODE_API_KEY is not set")
+            raise LLMAuthError("LLM_API_KEY (or OPENCODE_API_KEY) is not set")
         meta = CallMeta(model=model)
         msgs = list(messages)
         repaired_once = False
@@ -328,11 +338,13 @@ class LLMClient:
             meta.attempts = attempt
             kw = self._payload(model, msgs, schema_model, temperature, max_tokens)
             send = msgs
-            if self._format_mode.get(model) == "prompt":
+            if self._format_mode.get(model, "json_schema") != "json_schema":  # JSON mode / prompt-only: give the schema in text
                 send = msgs + [{"role": "user", "content":
                     "Return ONLY a JSON object matching this JSON Schema:\n" + json.dumps(strict_schema(schema_model))}]
             try:
-                ai = await self._chat(model).ainvoke(self._to_lc(send), **kw)
+                # hard per-attempt deadline: a stalled connection can never hang the batch
+                ai = await asyncio.wait_for(self._chat(model).ainvoke(self._to_lc(send), **kw),
+                                            timeout=self.s.read_timeout_s + 30)
             except openai.LengthFinishReasonError:
                 # finish_reason=length under a response_format: reasoning ate the budget
                 max_tokens = min(max_tokens * 2, 8000)
@@ -340,26 +352,31 @@ class LLMClient:
                     raise RuntimeError(f"{model}: output truncated after {attempt} attempts")
                 continue
             except (openai.AuthenticationError, openai.PermissionDeniedError) as e:
-                raise LLMAuthError(f"{e.status_code} from provider (check OPENCODE_API_KEY / model access)") from e
-            except openai.BadRequestError as e:
+                raise LLMAuthError(f"{e.status_code} from provider (check LLM_API_KEY / model access)") from e
+            except openai.APIStatusError as e:
                 txt = f"{e} {getattr(e.response, 'text', '')}".lower()
                 if "response_format" in txt or "json_schema" in txt:
-                    # provider can't do strict schemas: degrade one notch and retry immediately
+                    # provider can't do strict schemas (servers answer 400, 422 or even 500):
+                    # degrade one notch and retry immediately
                     cur = self._format_mode.get(model, "json_schema")
                     nxt = {"json_schema": "json_object", "json_object": "prompt"}.get(cur)
                     if nxt is None:
-                        raise RuntimeError(f"HTTP 400: {str(e)[:200]}") from e
+                        raise RuntimeError(f"HTTP {e.status_code}: {str(e)[:200]}") from e
                     self._format_mode[model] = nxt
                     meta.degraded_format = nxt
                     attempt -= 1  # free retry
                     continue
-                raise RuntimeError(f"HTTP 400: {str(e)[:200]}") from e
-            except openai.APIStatusError as e:
+                ra = self._retry_after(e.response.headers.get("Retry-After"))
+                if e.status_code == 429 and ra is not None and ra > QUOTA_WAIT_S:
+                    # quota exhausted (e.g. a daily cap): retrying in seconds is futile. Open the
+                    # circuit for the whole window so every caller degrades immediately.
+                    self._open_until[model] = time.monotonic() + ra
+                    raise RuntimeError(f"{model}: rate limit / quota exhausted, retry after {int(ra)}s") from e
                 if e.status_code not in RETRYABLE_STATUS or attempt >= self.s.max_retries:
                     raise RuntimeError(f"HTTP {e.status_code} after {attempt} attempts") from e
                 await asyncio.sleep(self._backoff(attempt, e.response.headers.get("Retry-After")))
                 continue
-            except (openai.APITimeoutError, openai.APIConnectionError, httpx.TransportError) as e:
+            except (openai.APITimeoutError, openai.APIConnectionError, httpx.TransportError, TimeoutError) as e:
                 if attempt >= self.s.max_retries:
                     raise RuntimeError(f"{type(e).__name__} after {attempt} attempts") from e
                 await asyncio.sleep(self._backoff(attempt, None))

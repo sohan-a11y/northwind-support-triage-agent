@@ -101,12 +101,16 @@ class HybridRetriever(BaseRetriever):
     def mode(self) -> str:
         return "hybrid" if self.dense is not None else "bm25 (dense unavailable)"
 
-    def search(self, lexical_query: str, semantic_query: str | None = None, area: str | None = None,
+    def search(self, lexical_query: str | list[str], semantic_query: str | None = None, area: str | None = None,
                k: int | None = None) -> list[Document]:
+        """`lexical_query` may be several rewrites (e.g. one per self-consistency sample):
+        their BM25 legs share the lexical weight, which makes retrieval robust to the
+        wording of any single rewrite (multi-query retrieval)."""
         k = k or self.k
-        legs = [(self.bm25.invoke(lexical_query), self.weights[0])]
+        queries = [lexical_query] if isinstance(lexical_query, str) else list(dict.fromkeys(lexical_query))
+        legs = [(self.bm25.invoke(q), self.weights[0] / len(queries)) for q in queries]
         if self.dense is not None:
-            legs.append((self.dense.invoke(semantic_query or lexical_query), self.weights[1]))
+            legs.append((self.dense.invoke(semantic_query or queries[0]), self.weights[1]))
         fused: dict[str, float] = {}
         for docs, w in legs:
             if self.fusion == "rrf":

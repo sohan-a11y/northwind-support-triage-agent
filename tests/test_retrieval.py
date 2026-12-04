@@ -57,3 +57,12 @@ def test_convex_keeps_a_strong_lexical_winner():
     top_bm25 = BM25Retriever(kb=k).invoke("I-104 error code import")[0].metadata["id"]
     ids = [d.metadata["id"] for d in h.search("I-104 error code import", "zzz unrelated words qqq")]
     assert top_bm25 in ids
+
+
+def test_multi_query_lexical_leg_unions_rewrites():
+    k = kb()
+    h = HybridRetriever(kb=k, bm25=BM25Retriever(kb=k), dense=None, k=4)
+    one = {d.metadata["id"] for d in h.search("I-104 error code import")}
+    both = {d.metadata["id"] for d in h.search(["I-104 error code import", "SSO Okta single sign-on"])}
+    assert any(i.endswith("#common-error-codes") for i in both) and any(i.endswith("#single-sign-on-sso") for i in both)
+    assert not any(i.endswith("#single-sign-on-sso") for i in one)

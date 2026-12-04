@@ -33,6 +33,7 @@ def settings(**kw) -> Settings:
     s.use_cache = False
     s.max_retries = 4
     s.samples = 1
+    s.retrieval_mode = "bm25"  # no embedding model needed in tests / CI
     for k, v in kw.items():
         setattr(s, k, v)
     return s
@@ -183,3 +184,63 @@ async def test_pipeline_llm_down_routes_everything_to_humans():
     r = res[0]
     assert r.action == "route_to_human" and r.error == "llm_unavailable" and r.priority == "P0"
     assert r.confidence.tier == "low"
+
+
+async def test_deadline_on_a_problem_rated_p2_is_flagged_for_review():
+    bug = dict(GOOD_TRIAGE, category="data_issue", priority="P2", product_area="bank_feeds", deflectable="no",
+               intents=[{"summary": "s", "category": "data_issue", "kb_fully_answers": False}],
+               escalation_reason="feed delayed")
+
+    def handler(req: httpx.Request):
+        return completion(json.dumps(bug))
+    p = Pipeline(settings(samples=1), transport=httpx.MockTransport(handler))
+    res = await p.run([Ticket(ticket_id="D", subject="Bank feed delayed - month-end close Friday",
+                              body="Feed shows Delayed for a week and we close the month on Friday.")])
+    await p.aclose()
+    r = res[0]
+    assert "deadline_signal_disagrees" in r.risk_flags and r.needs_human_review and r.confidence.tier != "high"
+
+
+async def test_schema_rejected_with_422_also_degrades():
+    # some local servers (llama.cpp, older Ollama) answer 422, not 400, to json_schema
+    sc = Script(httpx.Response(422, json={"detail": [{"loc": ["body", "response_format", "type"],
+                                                      "msg": "Input should be 'text' or 'json_object'"}]}),
+                completion(json.dumps(GOOD_TRIAGE)))
+    await call(sc)
+    assert sc.requests[1]["response_format"] == {"type": "json_object"}
+
+
+async def test_stalled_call_hits_hard_deadline_and_retries(monkeypatch):
+    import asyncio as aio
+    calls = {"n": 0}
+
+    async def handler(request):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            await aio.Event().wait()  # never answers
+        return completion(json.dumps(GOOD_TRIAGE))
+
+    class T(httpx.AsyncBaseTransport):
+        async def handle_async_request(self, request):
+            return await handler(request)
+
+    s = settings(read_timeout_s=0.05)
+    s.read_timeout_s = -29.9  # deadline = read_timeout + 30 = 0.1 s
+    c = LLMClient(s, None, transport=T())
+    obj, meta = await c.structured([{"role": "user", "content": "x"}], TriageLLM, purpose="t")
+    await c.aclose()
+    assert obj.category == "how_to_question" and meta.attempts == 2
+
+
+async def test_quota_exhausted_fails_fast_and_opens_circuit():
+    sc = Script(httpx.Response(429, headers={"Retry-After": "52233"}, json={"error": "rate limit"}))
+    s = settings(max_retries=4)
+    c = LLMClient(s, None, transport=httpx.MockTransport(sc))
+    with pytest.raises(LLMUnavailable):
+        await c.structured([{"role": "user", "content": "x"}], TriageLLM, purpose="t")
+    assert len(sc.requests) == 1  # no futile retries
+    assert c.circuit_state()["beam-contributor"] == "open"
+    with pytest.raises(LLMUnavailable):  # next caller fails immediately, no network call
+        await c.structured([{"role": "user", "content": "y"}], TriageLLM, purpose="t")
+    assert len(sc.requests) == 1
+    await c.aclose()

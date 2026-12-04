@@ -33,7 +33,9 @@ def _env(name: str, default: str) -> str:
 
 @dataclass
 class Settings:
-    api_key: str = field(default_factory=lambda: os.environ.get("OPENCODE_API_KEY", ""))
+    # Any OpenAI-compatible provider: LLM_API_KEY + LLM_BASE_URL + PRIMARY_MODEL.
+    # OPENCODE_API_KEY is still accepted for the default OpenCode Go endpoint.
+    api_key: str = field(default_factory=lambda: _env("LLM_API_KEY", os.environ.get("OPENCODE_API_KEY", "")))
     base_url: str = field(default_factory=lambda: _env("LLM_BASE_URL", "https://opencode.ai/inference/go/openai/v1"))
     primary_model: str = field(default_factory=lambda: _env("PRIMARY_MODEL", "beam-contributor"))
     fallback_models: list[str] = field(
@@ -54,7 +56,7 @@ class Settings:
     triage_kb_mode: str = "full"  # full | retrieved  (KB inside triage prompt)
     # context for drafting: hybrid (BM25 + dense, RRF) | bm25 | dense | full_kb
     retrieval_mode: str = field(default_factory=lambda: _env("RETRIEVAL_MODE", "hybrid"))
-    top_k: int = 3
+    top_k: int = 4
     embed_model: str = field(default_factory=lambda: _env(
         "EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
     embed_cache_dir: Path = field(default_factory=lambda: Path(_env("EMBED_CACHE_DIR", str(ROOT / ".cache" / "models"))))

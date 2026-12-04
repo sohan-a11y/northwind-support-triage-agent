@@ -11,6 +11,7 @@ Writes results/eval/retrieval_report.md and .json.
 from __future__ import annotations
 
 import argparse
+import sys
 import csv
 import json
 from pathlib import Path
@@ -46,6 +47,9 @@ def sec_of(sid: str) -> str:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):  # never crash on a non-UTF-8 console (e.g. Windows cp1252)
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(ROOT / "results" / "results.json"))
     ap.add_argument("--out", default=str(ROOT / "results" / "eval"))
@@ -53,7 +57,7 @@ def main() -> None:
     s = Settings()
     kb = KBIndex(s.kb_dir)
     tickets = {t.ticket_id: t for t in load_tickets(s.data_dir / "tickets.json")[0]}
-    res = {r["ticket_id"]: r for r in json.loads(Path(a.results).read_text())["results"]}
+    res = {r["ticket_id"]: r for r in json.loads(Path(a.results).read_text(encoding="utf-8"))["results"]}
     gold = [r for r in csv.DictReader(open(s.data_dir / "silver_labels.csv", encoding="utf-8")) if r["expected_kb"]]
     sec_gold = {r["ticket_id"]: set(r["gold_sections"].split("|"))
                 for r in csv.DictReader(open(s.data_dir / "retrieval_gold.csv", encoding="utf-8"))}
@@ -133,7 +137,7 @@ def main() -> None:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "retrieval_report.json").write_text(json.dumps(
-        {"metrics": table, "multilingual": ml_table, "per_ticket": per_ticket}, indent=2))
+        {"metrics": table, "multilingual": ml_table, "per_ticket": per_ticket}, indent=2), encoding="utf-8")
     lines = ["# Retrieval comparison (offline, no LLM calls)", "",
              f"{len(rows)} tickets with a gold KB article (silver labels) and hand-labelled gold sections "
              f"(`data/retrieval_gold.csv`, 41 sections in the KB). **Section** = a gold section is retrieved; "
@@ -163,7 +167,7 @@ def main() -> None:
         if len(tops) > 1:
             g = " or ".join(p["gold"]) if isinstance(p["gold"], list) else p["gold"]
             lines.append(f"| {tid} | {g} | {p['bm25 / raw']} | {p['bm25 / rewritten']} | {p['dense / raw']} | {p[prod]} |")
-    (out / "retrieval_report.md").write_text("\n".join(lines) + "\n")
+    (out / "retrieval_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

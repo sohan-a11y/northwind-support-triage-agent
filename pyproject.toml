@@ -6,7 +6,7 @@ dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "fastapi>=0.110", "uvicorn
                 "langchain-core>=1.0,<2", "langchain-openai>=1.0,<2"]
 
 [project.optional-dependencies]
-ml = ["fastembed>=0.7,<1"]
+ml = ["fastembed>=0.7,<1", "numpy>=1.26"]
 
 [tool.vercel]
 entrypoint = "server:app"

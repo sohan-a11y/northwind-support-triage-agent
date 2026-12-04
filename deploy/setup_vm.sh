@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Idempotent setup on an Ubuntu VM (OCI A1/E-series). Run from the repo directory on the VM:
 #   bash deploy/setup_vm.sh
-# Expects .env with OPENCODE_API_KEY already present (chmod 600). Serves on 127.0.0.1:8000;
+# Expects .env with LLM_API_KEY (or OPENCODE_API_KEY) already present (chmod 600). Serves on 127.0.0.1:8000;
 # put Caddy/nginx in front, or open port 8000 in the OCI security list for a quick demo.
 set -euo pipefail
 python3 -m venv --help >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip)

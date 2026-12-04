@@ -94,10 +94,15 @@ def consistency(runs: list[dict[str, dict]]) -> dict:
         diff = {f: [r[i][f] for r in runs] for f in LABEL_FIELDS if len({r[i][f] for r in runs}) > 1}
         if diff:
             flagged = all(r[i]["needs_human_review"] for r in runs)
-            out["unstable"].append({"ticket_id": i, "values": diff, "flagged_for_review_every_run": flagged})
+            # a person sees the ticket in a run if it was flagged OR not auto-replied
+            human_every_run = all(r[i]["needs_human_review"] or r[i]["action"] != "auto_reply" for r in runs)
+            out["unstable"].append({"ticket_id": i, "values": diff, "flagged_for_review_every_run": flagged,
+                                    "human_in_loop_every_run": human_every_run,
+                                    "actions": [r[i]["action"] for r in runs]})
         else:
             all_same += 1
     out["all_fields_identical"] = round(all_same / len(ids), 3)
+    out["unstable_auto_replied"] = [u["ticket_id"] for u in out["unstable"] if not u["human_in_loop_every_run"]]
     out["actions_identical"] = round(sum(len({r[i]["action"] for r in runs}) == 1 for i in ids) / len(ids), 3)
     return out
 
@@ -253,8 +258,11 @@ def render(rep: dict) -> str:
         L.append(f"\nAll 4 fields identical: {c['all_fields_identical']:.0%} · action identical: {c['actions_identical']:.0%}\n")
         if c["unstable"]:
             L.append("Unstable tickets:\n")
-            L += [f"- {u['ticket_id']}: {u['values']} · flagged for review every run: {u['flagged_for_review_every_run']}"
+            L += [f"- {u['ticket_id']}: {u['values']} · actions {u['actions']} · flagged every run: "
+                  f"{u['flagged_for_review_every_run']} · a person sees it every run: {u['human_in_loop_every_run']}"
                   for u in c["unstable"]]
+            L.append(f"\n**Unstable tickets auto-replied without review in some run: "
+                     f"{c['unstable_auto_replied'] or 'none'}** (the exposure that matters).")
             L.append("")
     else:
         L.append("Single run: pass --runs 3 to measure.\n")
@@ -273,6 +281,9 @@ def render(rep: dict) -> str:
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # never crash on a non-UTF-8 console (e.g. Windows cp1252)
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default=str(ROOT / "data" / "tickets.json"))
     ap.add_argument("--labels", default=str(ROOT / "data" / "labeled_sample.csv"))
@@ -306,9 +317,9 @@ def main():
         "ops": {"wall_seconds": meta.get("wall_seconds"), **(meta.get("usage") or {})},
         "files": [str(p) for p in paths],
     }
-    (Path(a.out) / "eval_report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False))
+    (Path(a.out) / "eval_report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
     md = render(rep)
-    (Path(a.out) / "eval_report.md").write_text(md)
+    (Path(a.out) / "eval_report.md").write_text(md, encoding="utf-8")
     print(md)
 
 
