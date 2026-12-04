@@ -1,0 +1,26 @@
+ticket_id,gold_sections,note
+T-1003,05-data-imports.md#common-error-codes,error-code table
+T-1006,06-reports-and-exports.md#dates-and-time-zones-in-exports,
+T-1007,01-account-access-and-users.md#single-sign-on-sso,
+T-1008,07-api-and-webhooks.md#rate-limits,
+T-1009,07-api-and-webhooks.md#webhooks,
+T-1013,04-payment-alerts-and-holds.md#duplicate-payment-alerts|04-payment-alerts-and-holds.md#dismissing-a-false-positive,
+T-1015,08-support-policies.md#priority-definitions-and-response-targets|08-support-policies.md#security,cross-tenant exposure
+T-1016,06-reports-and-exports.md#standard-reports|06-reports-and-exports.md#downloading-a-report,Spanish
+T-1017,05-data-imports.md#supported-formats-and-limits,template download path; injected text present
+T-1018,06-reports-and-exports.md#scheduling-a-report,
+T-1019,04-payment-alerts-and-holds.md#notification-settings|03-bank-feeds.md#reconciliation,multi-intent: either part
+T-1022,08-support-policies.md#things-support-can-t-do-through-a-ticket,
+T-1023,07-api-and-webhooks.md#environments|07-api-and-webhooks.md#authentication|07-api-and-webhooks.md#common-errors,
+T-1024,06-reports-and-exports.md#standard-reports,
+T-1025,02-invoicing.md#recurring-invoices,
+T-1027,02-invoicing.md#resending-many-invoices-at-once,
+T-1028,08-support-policies.md#things-support-can-t-do-through-a-ticket,
+T-1031,02-invoicing.md#currencies,
+T-1032,01-account-access-and-users.md#two-factor-authentication-2fa,
+T-1033,03-bank-feeds.md#connecting-a-bank|03-bank-feeds.md#feed-statuses,sync frequency lives under connecting
+T-1034,07-api-and-webhooks.md#webhooks,
+T-1035,05-data-imports.md#required-columns-client-import,
+T-1036,02-invoicing.md#payment-details,
+T-1037,07-api-and-webhooks.md#environments,
+T-1038,06-reports-and-exports.md#downloading-a-report,

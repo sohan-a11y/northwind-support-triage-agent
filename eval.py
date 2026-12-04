@@ -279,7 +279,7 @@ def main():
     ap.add_argument("--silver", default=str(ROOT / "data" / "silver_labels.csv"))
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--samples", type=int, default=3)
-    ap.add_argument("--retrieval-mode", default="bm25", choices=["bm25", "full_kb"])
+    ap.add_argument("--retrieval-mode", default="hybrid", choices=["hybrid", "bm25", "dense", "full_kb"])
     ap.add_argument("--no-judge", action="store_true")
     ap.add_argument("--results", nargs="*", help="score existing results files instead of running")
     ap.add_argument("--out", default=str(ROOT / "results" / "eval"))

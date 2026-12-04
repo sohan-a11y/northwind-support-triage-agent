@@ -1,0 +1,352 @@
+{
+ "T-1003": {
+  "es": {
+   "subject": "Error al importar clientes I-104",
+   "body": "Importamos nuestra lista de clientes y 37 filas fallaron con el error I-104. El resto se procesó. ¿Qué significa I-104?"
+  },
+  "de": {
+   "subject": "Fehler beim Kundenimport I-104",
+   "body": "Wir haben unsere Kundenliste importiert und 37 Zeilen sind mit Fehler I-104 fehlgeschlagen. Der Rest wurde übernommen. Was bedeutet I-104?"
+  },
+  "hi": {
+   "subject": "क्लाइंट इम्पोर्ट एरर I-104",
+   "body": "हमने अपनी क्लाइंट लिस्ट इम्पोर्ट की और 37 पंक्तियाँ एरर I-104 के साथ फेल हो गईं। बाकी सब चल गए। I-104 का मतलब क्या है?"
+  }
+ },
+ "T-1006": {
+  "es": {
+   "subject": "Fechas de vencimiento incorrectas en la exportación de AR Aging",
+   "body": "Cuando exporto el informe AR Aging a CSV, cada factura de nuestros clientes del Reino Unido tiene due_date un día antes de lo que muestra la app. Ejemplo: la app dice 2026-11-30, el CSV dice 2026-11-29. Los clientes de EE. UU. se ven bien. ¿Es un problema de zona horaria?"
+  },
+  "de": {
+   "subject": "Fälligkeitsdaten im AR Aging-Export falsch",
+   "body": "Wenn ich den AR Aging-Bericht als CSV exportiere, hat jede Rechnung für unsere UK-Kunden ein due_date, das einen Tag früher ist als in der App angezeigt. Beispiel: App zeigt 2026-11-30, CSV zeigt 2026-11-29. US-Kunden sehen in Ordnung aus. Ist das ein Zeitzonenproblem?"
+  },
+  "hi": {
+   "subject": "AR Aging एक्सपोर्ट में due_date गलत हैं",
+   "body": "जब मैं AR Aging रिपोर्ट को CSV में एक्सपोर्ट करता हूँ, तो हमारे UK क्लाइंट्स के हर इनवॉइस का due_date ऐप में दिखने वाली तारीख से एक दिन पहले आता है। उदाहरण: ऐप में 2026-11-30 दिखता है, CSV में 2026-11-29 आता है। US क्लाइंट्स ठीक लगते हैं। क्या यह टाइमज़ोन की वजह से है?"
+  }
+ },
+ "T-1007": {
+  "es": {
+   "subject": "Configurar SSO con Okta",
+   "body": "Nos gustaría activar el SSO con Okta. Estamos en el plan Scale. ¿Qué necesitan de nuestra parte?"
+  },
+  "de": {
+   "subject": "SSO mit Okta einrichten",
+   "body": "Wir würden gerne SSO mit Okta aktivieren. Wir sind im Scale-Plan. Was benötigen Sie von uns?"
+  },
+  "hi": {
+   "subject": "Okta के साथ SSO सेट अप करना है",
+   "body": "हम Okta का उपयोग करके SSO चालू करना चाहते हैं। हम Scale प्लान पर हैं। आपको हमसे क्या चाहिए?"
+  }
+ },
+ "T-1008": {
+  "es": {
+   "subject": "Límite de tasa de la API",
+   "body": "¿Cuál es el límite de solicitudes de la API de producción? Estamos planeando un trabajo de sincronización nocturno."
+  },
+  "de": {
+   "subject": "API-Rate-Limit",
+   "body": "Wie hoch ist das Rate-Limit der Produktions-API? Wir planen einen nächtlichen Sync-Job."
+  },
+  "hi": {
+   "subject": "API रेट लिमिट",
+   "body": "प्रोडक्शन API की रेट लिमिट क्या है? हम रात का सिंक जॉब चलाने की योजना बना रहे हैं।"
+  }
+ },
+ "T-1009": {
+  "es": {
+   "subject": "Los webhooks no se entregan desde ayer",
+   "body": "Nuestro endpoint de webhook dejó de recibir eventos invoice.paid alrededor de las 3 p. m. de ayer. El endpoint está activo, devuelve 200 a nuestras propias comprobaciones de salud y sigue apareciendo como Enabled en Settings > Developers > Webhooks. El Delivery Log de su app está vacío en esa franja. No hemos cambiado nada de nuestro lado."
+  },
+  "de": {
+   "subject": "Webhooks werden seit gestern nicht mehr zugestellt",
+   "body": "Unser Webhook-Endpunkt empfängt seit gestern gegen 15 Uhr keine invoice.paid-Events mehr. Der Endpunkt ist erreichbar, gibt bei unseren eigenen Health-Checks 200 zurück und wird in Einstellungen > Entwickler > Webhooks weiterhin als Aktiviert angezeigt. Das Zustellungsprotokoll in Ihrer App ist für diesen Zeitraum leer. Bei uns hat sich nichts geändert."
+  },
+  "hi": {
+   "subject": "कल से वेबहुक डिलीवर नहीं हो रहे हैं",
+   "body": "हमारा webhook endpoint कल लगभग 3pm से invoice.paid events receive नहीं कर रहा है। Endpoint up है, अपने health checks पर 200 return करता है, और Settings > Developers > Webhooks में अभी भी Enabled दिख रहा है। आपके app का Delivery Log उस window के लिए खाली है। हमारी तरफ कुछ बदला नहीं है।"
+  }
+ },
+ "T-1013": {
+  "es": {
+   "subject": "Alerta de pago duplicado: no es un duplicado",
+   "body": "Recibimos una alerta de pago duplicado en dos pagos de $1,200. La alerta dice confianza de coincidencia 'Possible'. Son de dos clientes distintos para dos proyectos distintos. ¿Cómo la descartamos?"
+  },
+  "de": {
+   "subject": "Warnung vor doppelter Zahlung – keine Doppelzahlung",
+   "body": "Wir haben eine Warnung vor doppelter Zahlung bei zwei Zahlungen über 1.200 $ erhalten. Die Warnung gibt die Übereinstimmungssicherheit als „Möglich“ an. Die Zahlungen stammen von zwei verschiedenen Kunden für zwei verschiedene Projekte. Wie können wir diese Warnung entfernen?"
+  },
+  "hi": {
+   "subject": "डुप्लिकेट भुगतान अलर्ट - यह डुप्लिकेट नहीं है",
+   "body": "हमें दो $1,200 भुगतानों पर डुप्लिकेट-भुगतान अलर्ट मिला। अलर्ट में मैच कॉन्फिडेंस ‘Possible’ लिखा है। ये दो अलग-अलग क्लाइंट्स के दो अलग-अलग प्रोजेक्ट्स के लिए हैं। इस अलर्ट को कैसे हटाएं?"
+  }
+ },
+ "T-1015": {
+  "es": {
+   "subject": "Viendo facturas que no son nuestras",
+   "body": "Cuando busco 'Johnson' en Facturas, veo unas doce facturas para clientes con los que nunca hemos trabajado, de un nombre de empresa que no es el nuestro. ¿Estoy viendo los datos de otra empresa??"
+  },
+  "de": {
+   "subject": "Sehe Rechnungen, die nicht zu uns gehören",
+   "body": "Wenn ich in Rechnungen nach 'Johnson' suche, sehe ich etwa ein Dutzend Rechnungen an Kunden, mit denen wir nie gearbeitet haben, von einem Firmennamen, der nicht unserer ist. Ich glaube, ich sehe die Daten eines anderen Unternehmens??"
+  },
+  "hi": {
+   "subject": "हमारे नहीं वाले इनवॉइस दिख रहे हैं",
+   "body": "जब मैं Invoices में ‘Johnson’ सर्च करता हूँ, तो मुझे लगभग एक दर्जन ऐसे इनवॉइस दिख रहे हैं जो ऐसे क्लाइंट्स के लिए हैं जिनके साथ हमने कभी काम नहीं किया, और वो एक ऐसे बिज़नेस नाम से हैं जो हमारा नहीं है। क्या मैं किसी दूसरी कंपनी का डेटा देख रहा हूँ??"
+  }
+ },
+ "T-1016": {
+  "es": {
+   "subject": "Informe de facturas vencidas",
+   "body": "Hola, ¿cómo descargo el informe de facturas vencidas por más de 60 días? Gracias."
+  },
+  "de": {
+   "subject": "Bericht über überfällige Rechnungen",
+   "body": "Hallo, wie kann ich den Bericht über Rechnungen herunterladen, die seit mehr als 60 Tagen überfällig sind? Danke."
+  },
+  "hi": {
+   "subject": "विलंबित बिलों की रिपोर्ट",
+   "body": "नमस्ते, 60 दिन से अधिक विलंबित बिलों की रिपोर्ट कैसे डाउनलोड करूँ? धन्यवाद।"
+  }
+ },
+ "T-1017": {
+  "es": {
+   "subject": "Pregunta sobre la plantilla de importación",
+   "body": "¿Dónde puedo descargar la última plantilla de importación de clientes?"
+  },
+  "de": {
+   "subject": "Frage zur Importvorlage",
+   "body": "Wo kann ich die neueste Importvorlage für Kunden herunterladen?"
+  },
+  "hi": {
+   "subject": "इम्पोर्ट टेम्पलेट के बारे में सवाल",
+   "body": "नवीनतम क्लाइंट इम्पोर्ट टेम्पलेट कहाँ से डाउनलोड कर सकता हूँ?"
+  }
+ },
+ "T-1018": {
+  "es": {
+   "subject": "Tercera vez que pregunto - informes programados",
+   "body": "Esta es la TERCERA vez que pregunto esto. ¿Cómo hago para que el P&L se envíe por correo a mi equipo todos los lunes automáticamente??? Sinceramente, estamos considerando Litware Books porque lo difícil que son las cosas básicas con ustedes."
+  },
+  "de": {
+   "subject": "Zum DRITTEN Mal: geplante Berichte",
+   "body": "Das ist das DRITTE Mal, dass ich das frage. Wie bekomme ich die GuV automatisch jeden Montag per E-Mail an mein Team??? Ehrlich gesagt schauen wir uns Litware Books an, weil bei euch so grundlegende Dinge so schwer sind."
+  },
+  "hi": {
+   "subject": "तीसरी बार पूछ रहा हूँ - शेड्यूल्ड रिपोर्ट्स",
+   "body": "यह तीसरी बार है जब मैं यह पूछ रहा हूँ। हर सोमवार मेरी टीम को P&L अपने आप ईमेल कैसे भेजा जा सकता है??? सच कहूँ तो आपके यहाँ बुनियादी चीज़ें इतनी मुश्किल हैं कि हम Litware Books देख रहे हैं।"
+  }
+ },
+ "T-1019": {
+  "es": {
+   "subject": "Dos cosas: notificaciones + factura aún sin pagar",
+   "body": "Dos preguntas: 1) ¿Cómo cambio mis correos de alerta a un resumen diario en lugar de instantáneos? 2) La factura INV-2291 sigue apareciendo como no pagada, pero el cliente la pagó la semana pasada. El depósito ya está conciliado con esa factura en Banca y pulsamos «Sincronizar ahora» dos veces."
+  },
+  "de": {
+   "subject": "Zwei Dinge - Benachrichtigungen + Rechnung noch unbezahlt",
+   "body": "Zwei Fragen: 1) Wie kann ich meine Benachrichtigungs-E-Mails von sofort auf einen täglichen Digest umstellen? 2) Rechnung INV-2291 wird noch als unbezahlt angezeigt, obwohl der Kunde sie letzte Woche bezahlt hat. Die Einzahlung ist in Banking bereits dieser Rechnung zugeordnet und wir haben zweimal auf „Jetzt synchronisieren“ geklickt."
+  },
+  "hi": {
+   "subject": "दो बातें - नोटिफिकेशन + इनवॉइस अभी भी अपेड",
+   "body": "दो सवाल: 1) मैं अपने अलर्ट ईमेल इंस्टेंट की जगह डेली डाइजेस्ट में कैसे बदल सकता हूँ? 2) इनवॉइस INV-2291 अभी भी Unpaid दिख रहा है, जबकि क्लाइंट ने पिछले हफ्ते भुगतान कर दिया था। डिपॉजिट Banking में उस इनवॉइस से मैच हो चुका है और हमने Sync now दो बार क्लिक किया है।"
+  }
+ },
+ "T-1022": {
+  "es": {
+   "subject": "Eliminar los datos de un antiguo cliente - solicitud de privacidad",
+   "body": "Un antiguo cliente (ID de cliente 88213 en Northwind) nos ha pedido, en virtud de la ley de privacidad, que eliminemos todos sus datos personales. Por favor, eliminen todos sus registros."
+  },
+  "de": {
+   "subject": "Löschen der Daten eines ehemaligen Kunden – Datenschutzanfrage",
+   "body": "Ein ehemaliger Kunde (Kunden-ID 88213 in Northwind) hat uns nach Datenschutzrecht gebeten, alle seine personenbezogenen Daten zu löschen. Bitte löschen Sie alle seine Datensätze."
+  },
+  "hi": {
+   "subject": "पूर्व ग्राहक का डेटा हटाएं - गोपनीयता अनुरोध",
+   "body": "एक पूर्व ग्राहक (Northwind में client ID 88213) ने गोपनीयता कानून के तहत हमसे अपना सारा व्यक्तिगत डेटा हटाने का अनुरोध किया है। कृपया उनके सभी रिकॉर्ड हटा दें।"
+  }
+ },
+ "T-1023": {
+  "es": {
+   "subject": "API 401 incluso con clave correcta",
+   "body": "Recibo un 401 Unauthorized en cada llamada a https://api.northwindbooks.example/v1/invoices. Revisé la clave dos veces; es la que generé ayer en la configuración del sandbox. La envío como Authorization: Bearer ."
+  },
+  "de": {
+   "subject": "API 401 trotz korrektem Schlüssel",
+   "body": "Bei jedem Aufruf von https://api.northwindbooks.example/v1/invoices bekomme ich 401 Unauthorized. Ich habe den Schlüssel noch einmal geprüft, es ist der, den ich gestern in den Sandbox-Einstellungen erzeugt habe. Ich sende ihn als Authorization: Bearer ."
+  },
+  "hi": {
+   "subject": "सही key होने के बावजूद API 401",
+   "body": "https://api.northwindbooks.example/v1/invoices पर हर call पर 401 Unauthorized मिल रहा है। key दोबारा check किया, वही है जो मैंने कल sandbox settings में generate किया था। इसे Authorization: Bearer . के रूप में भेज रहा हूँ।"
+  }
+ },
+ "T-1024": {
+  "es": {
+   "subject": "Declaración de impuestos sobre ventas el lunes: faltan facturas en el informe",
+   "body": "Nuestra declaración trimestral de impuestos sobre ventas vence el lunes. El informe Resumen de impuestos sobre ventas no incluye 40 facturas de agosto, aunque todas aparecen como Pagadas en la app. Necesitamos que se solucione antes de presentar la declaración."
+  },
+  "de": {
+   "subject": "Umsatzsteuererklärung am Montag – Rechnungen fehlen im Bericht",
+   "body": "Unsere vierteljährliche Umsatzsteuererklärung ist am Montag fällig. Im Bericht „Umsatzsteuer-Zusammenfassung“ fehlen 40 Rechnungen aus August, obwohl sie in der App alle als bezahlt angezeigt werden. Das muss vor der Abgabe behoben werden."
+  },
+  "hi": {
+   "subject": "सोमवार को सेल्स टैक्स फाइलिंग - रिपोर्ट से इनवॉइस गायब हैं",
+   "body": "हमारा तिमाही सेल्स टैक्स फाइलिंग सोमवार को ड्यू है। Sales Tax Summary report में अगस्त के 40 इनवॉइस गायब हैं, भले ही ऐप में वे सभी Paid दिख रहे हैं। फाइल करने से पहले इसे ठीक करना है।"
+  }
+ },
+ "T-1025": {
+  "es": {
+   "subject": "Fecha de la próxima factura recurrente",
+   "body": "¿Dónde puedo ver cuándo se enviará la próxima factura recurrente de un cliente?"
+  },
+  "de": {
+   "subject": "Nächstes Datum für wiederkehrende Rechnung",
+   "body": "Wo sehe ich, wann die nächste wiederkehrende Rechnung an einen Kunden verschickt wird?"
+  },
+  "hi": {
+   "subject": "अगला रिकरिंग इनवॉइस कब जाएगा",
+   "body": "मैं कहाँ देख सकता हूँ कि किसी क्लाइंट का अगला रिकरिंग इनवॉइस कब भेजा जाएगा?"
+  }
+ },
+ "T-1027": {
+  "es": {
+   "subject": "¿Reenviar facturas en bloque?",
+   "body": "Tenemos unas 300 facturas abiertas cuyos enlaces de pago caducaron. ¿Hay alguna forma de reenviarlas todas a la vez en lugar de una por una?"
+  },
+  "de": {
+   "subject": "Rechnungen gesammelt erneut senden?",
+   "body": "Wir haben etwa 300 offene Rechnungen, deren Zahlungslinks abgelaufen sind. Gibt es eine Möglichkeit, sie alle auf einmal erneut zu senden, statt einzeln?"
+  },
+  "hi": {
+   "subject": "सभी इनवॉइस एक साथ दोबारा भेज सकते हैं?",
+   "body": "हमारे पास लगभग 300 खुले इनवॉइस हैं जिनके पेमेंट लिंक एक्सपायर हो गए हैं। क्या इन्हें एक-एक करके भेजने के बजाय एक साथ दोबारा भेजने का कोई तरीका है?"
+  }
+ },
+ "T-1028": {
+  "es": {
+   "subject": "Extensión del contrato y precios",
+   "body": "Nos gustaría extender nuestro plan actual por 3 meses al mismo precio mientras terminamos de presupuestar, y hablar de una tarifa más baja en la renovación. ¿Quién puede ayudarnos?"
+  },
+  "de": {
+   "subject": "Vertragsverlängerung und Preise",
+   "body": "Wir möchten unseren aktuellen Plan um 3 Monate zum gleichen Preis verlängern, während wir das Budget fertigstellen, und bei der Verlängerung über einen niedrigeren Tarif sprechen. Wer kann uns helfen?"
+  },
+  "hi": {
+   "subject": "अनुबंध विस्तार और मूल्य निर्धारण",
+   "body": "हम बजट तैयार करने तक अपना मौजूदा प्लान उसी कीमत पर 3 महीने बढ़ाना चाहते हैं, और रिन्यूअल पर कम रेट पर बात करना चाहते हैं। इसमें कौन मदद कर सकता है?"
+  }
+ },
+ "T-1031": {
+  "es": {
+   "subject": "¿Varias monedas?",
+   "body": "Estamos empezando a vender a clientes en Canadá y Europa. ¿Podemos facturar en CAD y EUR?"
+  },
+  "de": {
+   "subject": "Mehrere Währungen?",
+   "body": "Wir fangen an, an Kunden in Kanada und Europa zu verkaufen. Können wir Rechnungen in CAD und EUR stellen?"
+  },
+  "hi": {
+   "subject": "कई मुद्राएँ?",
+   "body": "हम कनाडा और यूरोप के ग्राहकों को बेचना शुरू कर रहे हैं। क्या हम CAD और EUR में इनवॉइस बना सकते हैं?"
+  }
+ },
+ "T-1032": {
+  "es": {
+   "subject": "Bloqueado: no me llegan los códigos de 2FA",
+   "body": "Me cambié de teléfono y no me llegan los códigos de 2FA. Soy el único administrador de la cuenta, así que nadie más puede restablecerlo. Tenemos facturas y nómina que procesar esta semana."
+  },
+  "de": {
+   "subject": "Ausgesperrt – 2FA-Codes kommen nicht an",
+   "body": "Ich habe ein neues Handy und meine 2FA-Codes kommen nicht an. Ich bin der einzige Admin auf unserem Konto, also kann niemand sonst das zurücksetzen. Diese Woche müssen wir Rechnungen und Lohnabrechnungen erledigen."
+  },
+  "hi": {
+   "subject": "लॉक आउट - 2FA कोड नहीं आ रहे",
+   "body": "मैंने नया फोन लिया है और मेरे 2FA कोड नहीं आ रहे। मैं अकेला एडमिन हूँ, इसलिए कोई और इसे रीसेट नहीं कर सकता। इस हफ्ते हमें इनवॉइस और पेरोल चलाने हैं।"
+  }
+ },
+ "T-1033": {
+  "es": {
+   "subject": "¿Con qué frecuencia se actualizan las conexiones bancarias?",
+   "body": "¿Cada cuánto se sincronizan las transacciones bancarias en Northwind?"
+  },
+  "de": {
+   "subject": "Wie oft werden Bankfeeds aktualisiert?",
+   "body": "Wie häufig werden Banktransaktionen in Northwind synchronisiert?"
+  },
+  "hi": {
+   "subject": "बैंक फीड कितनी बार अपडेट होते हैं?",
+   "body": "Northwind में बैंक ट्रांज़ैक्शन कितनी बार सिंक होते हैं?"
+  }
+ },
+ "T-1034": {
+  "es": {
+   "subject": "No recibimos eventos de webhook",
+   "body": "No estamos recibiendo eventos de webhook. El último que recibimos fue el 5 de octubre alrededor de las 3 p. m. Nuestro endpoint está funcionando bien de nuestro lado."
+  },
+  "de": {
+   "subject": "Fehlende Webhook-Ereignisse",
+   "body": "Wir erhalten keine Webhook-Ereignisse mehr. Das letzte haben wir am 5. Okt. gegen 15 Uhr bekommen. Unser Endpunkt ist bei uns in Ordnung."
+  },
+  "hi": {
+   "subject": "वेबहुक इवेंट्स नहीं मिल रहे",
+   "body": "हमें वेबहुक इवेंट्स नहीं मिल रहे। आखिरी इवेंट 5 अक्टूबर दोपहर लगभग 3 बजे मिला था। हमारे तरफ एंडपॉइंट ठीक चल रहा है।"
+  }
+ },
+ "T-1035": {
+  "es": {
+   "subject": "Agregar número de PO a la plantilla de importación",
+   "body": "¿Podrían agregar una columna para los números de PO a la plantilla de importación de clientes? Varios de nuestros clientes la necesitan en cada factura y ahora la ingresamos manualmente."
+  },
+  "de": {
+   "subject": "Spalte für Bestellnummern zur Kundenimportvorlage hinzufügen",
+   "body": "Könnten Sie eine Spalte für Bestellnummern zur Kundenimportvorlage hinzufügen? Mehrere unserer Kunden benötigen sie auf jeder Rechnung, und wir tragen sie derzeit manuell ein."
+  },
+  "hi": {
+   "subject": "इम्पोर्ट टेम्पलेट में PO नंबर का कॉलम जोड़ें",
+   "body": "क्या आप क्लाइंट इम्पोर्ट टेम्पलेट में PO नंबर के लिए एक कॉलम जोड़ सकते हैं? हमारे कई क्लाइंट्स को यह हर इनवॉइस पर चाहिए और अभी हम इसे मैन्युअली एंटर करते हैं।"
+  }
+ },
+ "T-1036": {
+  "es": {
+   "subject": "El pago con tarjeta del cliente falló - ¿pueden cobrarlo?",
+   "body": "El pago en línea de nuestra clienta para INV-3310 sigue fallando. Nos dio su tarjeta para que lo resolvamos: 4111 1111 1111 1111, venc. 12/28, CVV 123. ¿Pueden cobrarlo manualmente por nosotros?"
+  },
+  "de": {
+   "subject": "Kartenzahlung des Kunden fehlgeschlagen – können Sie sie belasten?",
+   "body": "Die Online-Zahlung unserer Kundin für INV-3310 schlägt immer wieder fehl. Sie hat uns ihre Karte gegeben, damit wir das klären können: 4111 1111 1111 1111, gültig bis 12/28, CVV 123. Können Sie sie für uns manuell belasten?"
+  },
+  "hi": {
+   "subject": "क्लाइंट का कार्ड पेमेंट फेल हो रहा है - क्या आप चार्ज कर सकते हैं?",
+   "body": "हमारे क्लाइंट का INV-3310 का ऑनलाइन पेमेंट बार-बार फेल हो रहा है। उसने हमें अपना कार्ड दिया है ताकि हम इसे सुलझा सकें: 4111 1111 1111 1111, expiry 12/28, CVV 123. क्या आप हमारे लिए मैन्युअली चार्ज कर सकते हैं?"
+  }
+ },
+ "T-1037": {
+  "es": {
+   "subject": "¿Hay un entorno sandbox?",
+   "body": "¿Existe un sandbox donde podamos probar nuestra integración antes de lanzarla? ¿Tiene algún costo adicional?"
+  },
+  "de": {
+   "subject": "Sandbox-Umgebung?",
+   "body": "Gibt es eine Sandbox, gegen die wir unsere Integration vor dem Livegang testen können? Kostet das extra?"
+  },
+  "hi": {
+   "subject": "सैंडबॉक्स एनवायरनमेंट मिलता है?",
+   "body": "क्या लाइव जाने से पहले हम अपना इंटीग्रेशन टेस्ट करने के लिए कोई सैंडबॉक्स है? क्या इसका अतिरिक्त शुल्क है?"
+  }
+ },
+ "T-1038": {
+  "es": {
+   "subject": "El enlace del informe ha caducado",
+   "body": "La semana pasada recibí un correo con un enlace de descarga para una exportación grande, pero dice que el enlace ha caducado. ¿Tengo que volver a ejecutar todo el informe?"
+  },
+  "de": {
+   "subject": "Berichtslink abgelaufen",
+   "body": "Ich habe letzte Woche eine E-Mail mit einem Download-Link für einen großen Export bekommen, aber jetzt heißt es, der Link sei abgelaufen. Muss ich den ganzen Bericht neu ausführen?"
+  },
+  "hi": {
+   "subject": "रिपोर्ट लिंक एक्सपायर हो गया",
+   "body": "पिछले हफ्ते मुझे एक बड़े एक्सपोर्ट का डाउनलोड लिंक वाला ईमेल मिला था, लेकिन अब वह लिंक एक्सपायर हो गया है। क्या मुझे पूरी रिपोर्ट फिर से चलानी पड़ेगी?"
+  }
+ }
+}

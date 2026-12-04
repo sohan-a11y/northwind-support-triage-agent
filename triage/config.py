@@ -52,8 +52,12 @@ class Settings:
     samples: int = 3  # self-consistency passes for Stage A
     sample_temperature: float = 0.7
     triage_kb_mode: str = "full"  # full | retrieved  (KB inside triage prompt)
-    retrieval_mode: str = "bm25"  # bm25 | full_kb  (context for drafting)
+    # context for drafting: hybrid (BM25 + dense, RRF) | bm25 | dense | full_kb
+    retrieval_mode: str = field(default_factory=lambda: _env("RETRIEVAL_MODE", "hybrid"))
     top_k: int = 3
+    embed_model: str = field(default_factory=lambda: _env(
+        "EMBED_MODEL", "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"))
+    embed_cache_dir: Path = field(default_factory=lambda: Path(_env("EMBED_CACHE_DIR", str(ROOT / ".cache" / "models"))))
     use_judge: bool = True
     use_cache: bool = True
     cache_path: Path = field(default_factory=lambda: Path(_env("TRIAGE_CACHE", str(ROOT / ".cache" / "state.db"))))

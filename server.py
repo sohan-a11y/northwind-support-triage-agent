@@ -48,6 +48,7 @@ async def pipeline() -> Pipeline:
             s.samples = int(os.environ.get("DEMO_SAMPLES", "3"))
             if os.environ.get("VERCEL"):
                 s.cache_path = Path("/tmp/triage_state.db")
+                s.embed_cache_dir = Path("/tmp/models")
             _pipe = Pipeline(s)
         return _pipe
 
@@ -83,6 +84,7 @@ async def health():
     p = _pipe
     return {"status": "ok", "model": s.primary_model, "fallbacks": s.fallback_models,
             "api_key_configured": bool(s.api_key),
+            "retrieval": p.retrieval_label if p else None,
             "circuits": p.llm.circuit_state() if p else {}, "versions": p.versions if p else None}
 
 

@@ -12,11 +12,12 @@ python run.py --input new_tickets.json --output results/new_results.json
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate      # Python 3.11+
-pip install -r requirements-dev.txt
+pip install -r requirements-dev.txt                      # includes requirements-ml.txt (fastembed, CPU-only)
 cp .env.example .env                                     # then set OPENCODE_API_KEY=... (never commit .env)
-pytest -q                                                # 35 offline tests, no key needed
+pytest -q                                                # 38 offline tests, no key needed
 python run.py --input data/tickets.json                  # full run: results/results.json + results.csv
 python eval.py --runs 3                                  # accuracy, consistency, calibration, drafts, adversarial checks
+python eval_retrieval.py                                 # BM25 vs dense vs hybrid, incl. a de/es/hi stress test (no API calls)
 uvicorn server:app --port 8000                           # optional: HTTP API + demo UI at http://localhost:8000
 ```
 
@@ -24,7 +25,7 @@ The only secret is `OPENCODE_API_KEY`, read from the environment (or a git-ignor
 
 Input: `.json` (list or `{"tickets": [...]}`), `.jsonl` or `.csv` with the `tickets.json` fields. Malformed, empty or duplicate records are reported and skipped, never fatal.
 
-Useful flags: `--samples 1` (fastest, no self-consistency) · `--no-cache` · `--retrieval-mode full_kb` · `--no-judge` · `--chaos 0.3` (inject 30% API faults to watch retries/repair work live) · `--concurrency N`.
+Useful flags: `--samples 1` (fastest, no self-consistency) · `--no-cache` · `--retrieval-mode hybrid|bm25|dense|full_kb` · `--no-judge` · `--chaos 0.3` (inject 30% API faults to watch retries/repair work live) · `--concurrency N`.
 
 ## Architecture
 
@@ -33,20 +34,24 @@ ticket ──► Guard (local, no network) ──► Stage A: triage ×k ──�
            DLP redaction (Luhn PAN,        Beam, strict JSON       deterministic rules,        │
            CVV, tokens, emails)            schema, temp 0 + k-1    fail-closed votes,          yes
            injection heuristics            sampled passes,         override audit trail        ▼
-           risk signals                    full KB in cached                         Stage B: BM25 retrieval (FTS5) + cited draft
+           risk signals                    full KB in cached                Stage B: hybrid retrieval (BM25 + dense) + cited draft
                                            static prefix                                       ▼
                                                                                    Stage C: deterministic fact check + LLM judge
                                                                                                ▼
                                                      confidence (agreement + risk + verification) ──► auto_reply | agent_review_draft
 ```
 
+Built on **LangChain core** so every moving part sits behind a standard interface: the model is a `BaseChatModel` (`ChatOpenAI` today), prompts are `ChatPromptTemplate`s, each retrieval leg is a `BaseRetriever`, and embeddings are an `Embeddings` class. Swapping a provider, a vector store or an embedding model touches one constructor, not the pipeline. The reliability layer (retries, breaker, schema degradation, repair, cache, telemetry) wraps the chat model, so it applies to any provider.
+
 | Module | Responsibility |
 |---|---|
 | `triage/guard.py` | Redacts card numbers (Luhn-validated), CVV/expiry, bearer tokens/API keys, passwords, customer emails/phones **before** any LLM call; prompt-injection heuristics; P0/deadline/vague signals; output scanner for drafts. |
-| `triage/llm.py` | One gateway for every call: bounded concurrency, full-jitter backoff honouring `Retry-After`, circuit breaker with half-open probe, optional fallback chain (off by default), strict JSON Schema output with degradation (`json_schema → json_object → prompt`), 3-tier parsing (validate → salvage → one repair turn carrying the exact validation error), truncation handling, cache, telemetry, chaos transport. |
+| `triage/llm.py` | One gateway for every call, on LangChain `ChatOpenAI` (SDK retries off; ours are provider-neutral): bounded concurrency, full-jitter backoff honouring `Retry-After`, circuit breaker with half-open probe, optional fallback chain (off by default), strict JSON Schema output with degradation (`json_schema → json_object → prompt`), 3-tier parsing (validate → salvage → one repair turn carrying the exact validation error), truncation handling, cache, telemetry, chaos transport. |
 | `triage/pipeline.py` | Orchestration, warm-up-then-fan-out batching, rules-only degraded mode when the LLM is down, incident linking (same org + area within 72h). |
 | `triage/policy.py` | Versioned deterministic rules (POL-1…9), majority vote with fail-closed deflection, logprob-free confidence tiers, routing to queues. |
-| `triage/kb.py` | Header-aware chunking (tables stay intact), SQLite FTS5 BM25 with product-area boost; stable section ids used as citations. |
+| `triage/kb.py` | Header-aware chunking (tables stay intact), SQLite FTS5 BM25 (Porter stemming); stable section ids used as citations. |
+| `triage/retrieval.py` | LangChain retrievers: BM25 leg (queried with the model's English `kb_query`), dense leg (multilingual MiniLM via fastembed ONNX on CPU, `InMemoryVectorStore`, queried with the customer's raw text), fused by min-max convex combination (RRF available). Degrades to BM25 if the embedding model is unavailable (e.g. on Vercel). |
+| `triage/prompts.py` | Prompts as `ChatPromptTemplate`s; the system prefix is a fixed message so it stays byte-identical for provider prefix caching. |
 | `triage/verify.py` | Every number, error code, email, URL, endpoint and UI path in a draft must exist in the retrieved KB (or the ticket). |
 | `triage/store.py` | SQLite WAL: exact-match response cache + per-call telemetry (tokens, cached tokens, cost, latency, retries, repairs). |
 | `prompts/` | Versioned prompts; their hashes go into every results file and the cache key. |
@@ -87,9 +92,13 @@ Writes `results/eval/eval_report.md`:
 
 `python eval.py --results results/results.json` scores an existing run without calling the API.
 
+### Retrieval comparison (`python eval_retrieval.py`)
+
+Offline, no LLM calls. 25 tickets with hand-labelled gold KB sections (`data/retrieval_gold.csv`), scored on hit@1, hit@3 and MRR for BM25, dense, and hybrid (RRF and convex fusion), each on the raw ticket and on the model's rewritten query. A stress set has the same tickets translated into German, Spanish and Hindi (frozen in `data/retrieval_multilingual.json`). Report: `results/eval/retrieval_report.md`.
+
 ## Deploy
 
-* **VM (Oracle, 2 OCPU / 12 GB)**: `git clone … && cd … && cp .env.example .env` (set the key), then `bash deploy/setup_vm.sh` (venv + systemd unit, ~150 MB RSS). Or `docker build -t triage . && docker run --env-file .env -p 8000:8000 triage`.
-* **Vercel**: `server.py` is a standard FastAPI app. Set `OPENCODE_API_KEY` as a project env var; the cache uses `/tmp` there.
+* **VM (Oracle, 2 OCPU / 12 GB)**: `git clone … && cd … && cp .env.example .env` (set the key), then `bash deploy/setup_vm.sh` (venv, embedding model download, systemd unit). Or `docker build -t triage . && docker run --env-file .env -p 8000:8000 triage`.
+* **Vercel**: `server.py` is a standard FastAPI app. Set `OPENCODE_API_KEY` as a project env var; the cache uses `/tmp` there. The serverless bundle skips `fastembed`, so retrieval runs BM25-only there (`/api/health` reports the mode); the VM and Docker image run full hybrid.
 
 See `WRITEUP.md` for the design tradeoffs, scaling and cost notes, and `docs/WALKTHROUGH.md` for the Round 2 script.

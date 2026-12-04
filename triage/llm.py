@@ -1,4 +1,7 @@
-"""Provider-agnostic LLM gateway (OpenAI-compatible Chat Completions over httpx).
+"""LLM gateway built on LangChain's `ChatOpenAI` (any OpenAI-compatible endpoint).
+
+Swapping provider = swapping the `BaseChatModel` returned by `_chat()`: e.g. AzureChatOpenAI,
+ChatBedrock, ChatVertexAI or a LiteLLM proxy. Everything below is provider-neutral.
 
 Production concerns handled here, once, for every stage:
   * bounded concurrency (semaphore) so a 38- or 3,800-ticket file never 429-storms
@@ -24,6 +27,9 @@ from dataclasses import dataclass, field
 from typing import Any, Optional, Type
 
 import httpx
+import openai
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, ValidationError
 
 from .config import Settings
@@ -184,12 +190,10 @@ class LLMClient:
         base = transport or httpx.AsyncHTTPTransport(retries=0)
         if settings.chaos_rate > 0:
             base = ChaosTransport(base, settings.chaos_rate)
+        # Our transport (chaos / test mocks) sits under the OpenAI SDK that ChatOpenAI uses.
         self.http = httpx.AsyncClient(
-            base_url=settings.base_url.rstrip("/"),
-            transport=base,
-            timeout=httpx.Timeout(settings.read_timeout_s, connect=settings.connect_timeout_s),
-            headers={"Content-Type": "application/json"},
-        )
+            transport=base, timeout=httpx.Timeout(settings.read_timeout_s, connect=settings.connect_timeout_s))
+        self._chats: dict[str, ChatOpenAI] = {}
         self.sem = asyncio.Semaphore(settings.max_concurrency)
         self._fail_streak: dict[str, int] = {}
         self._open_until: dict[str, float] = {}
@@ -197,6 +201,22 @@ class LLMClient:
 
     async def aclose(self) -> None:
         await self.http.aclose()
+
+    def _chat(self, model: str) -> ChatOpenAI:
+        """One LangChain chat model per model id. Retries are ours (max_retries=0) so the
+        backoff / breaker / repair policy is identical whatever provider is plugged in."""
+        if model not in self._chats:
+            self._chats[model] = ChatOpenAI(
+                model=model, base_url=self.s.base_url.rstrip("/"), api_key=self.s.api_key or "missing",
+                default_headers={"x-opencode-session": self.s.session_id}, max_retries=0,
+                timeout=self.s.read_timeout_s, http_async_client=self.http, stream_usage=False,
+                http_socket_options=())
+        return self._chats[model]
+
+    @staticmethod
+    def _to_lc(messages: list[dict]) -> list[BaseMessage]:
+        cls = {"system": SystemMessage, "user": HumanMessage, "assistant": AIMessage}
+        return [cls[m["role"]](content=m["content"]) for m in messages]
 
     # -- circuit breaker
     def _available(self, model: str) -> bool:
@@ -226,7 +246,7 @@ class LLMClient:
 
     def _payload(self, model: str, messages: list[dict], schema_model: Type[BaseModel], temperature: float,
                  max_tokens: int) -> dict[str, Any]:
-        p: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
+        p: dict[str, Any] = {"temperature": temperature, "max_tokens": max_tokens}
         eff = self.s.reasoning_effort
         if eff and eff in EFFORT_SUPPORT.get(model, set()):
             p["reasoning_effort"] = eff
@@ -299,7 +319,6 @@ class LLMClient:
         if not self.s.api_key:
             raise LLMAuthError("OPENCODE_API_KEY is not set")
         meta = CallMeta(model=model)
-        headers = {"Authorization": f"Bearer {self.s.api_key}", "x-opencode-session": self.s.session_id}
         msgs = list(messages)
         repaired_once = False
         t0 = time.perf_counter()
@@ -307,50 +326,54 @@ class LLMClient:
         while attempt < self.s.max_retries:
             attempt += 1
             meta.attempts = attempt
-            payload = self._payload(model, msgs, schema_model, temperature, max_tokens)
+            kw = self._payload(model, msgs, schema_model, temperature, max_tokens)
+            send = msgs
             if self._format_mode.get(model) == "prompt":
-                payload["messages"] = msgs + [{"role": "user", "content":
+                send = msgs + [{"role": "user", "content":
                     "Return ONLY a JSON object matching this JSON Schema:\n" + json.dumps(strict_schema(schema_model))}]
             try:
-                r = await self.http.post("/chat/completions", json=payload, headers=headers)
-            except (httpx.TimeoutException, httpx.TransportError) as e:
+                ai = await self._chat(model).ainvoke(self._to_lc(send), **kw)
+            except openai.LengthFinishReasonError:
+                # finish_reason=length under a response_format: reasoning ate the budget
+                max_tokens = min(max_tokens * 2, 8000)
                 if attempt >= self.s.max_retries:
-                    raise
+                    raise RuntimeError(f"{model}: output truncated after {attempt} attempts")
+                continue
+            except (openai.AuthenticationError, openai.PermissionDeniedError) as e:
+                raise LLMAuthError(f"{e.status_code} from provider (check OPENCODE_API_KEY / model access)") from e
+            except openai.BadRequestError as e:
+                txt = f"{e} {getattr(e.response, 'text', '')}".lower()
+                if "response_format" in txt or "json_schema" in txt:
+                    # provider can't do strict schemas: degrade one notch and retry immediately
+                    cur = self._format_mode.get(model, "json_schema")
+                    nxt = {"json_schema": "json_object", "json_object": "prompt"}.get(cur)
+                    if nxt is None:
+                        raise RuntimeError(f"HTTP 400: {str(e)[:200]}") from e
+                    self._format_mode[model] = nxt
+                    meta.degraded_format = nxt
+                    attempt -= 1  # free retry
+                    continue
+                raise RuntimeError(f"HTTP 400: {str(e)[:200]}") from e
+            except openai.APIStatusError as e:
+                if e.status_code not in RETRYABLE_STATUS or attempt >= self.s.max_retries:
+                    raise RuntimeError(f"HTTP {e.status_code} after {attempt} attempts") from e
+                await asyncio.sleep(self._backoff(attempt, e.response.headers.get("Retry-After")))
+                continue
+            except (openai.APITimeoutError, openai.APIConnectionError, httpx.TransportError) as e:
+                if attempt >= self.s.max_retries:
+                    raise RuntimeError(f"{type(e).__name__} after {attempt} attempts") from e
+                await asyncio.sleep(self._backoff(attempt, None))
+                continue
+            except Exception as e:  # noqa: BLE001 - unparseable envelope etc.
+                if attempt >= self.s.max_retries:
+                    raise RuntimeError(f"provider error: {type(e).__name__}: {str(e)[:200]}") from e
                 await asyncio.sleep(self._backoff(attempt, None))
                 continue
 
-            if r.status_code in (401, 403):
-                raise LLMAuthError(f"{r.status_code} from provider (check OPENCODE_API_KEY / model access)")
-            if r.status_code in RETRYABLE_STATUS:
-                if attempt >= self.s.max_retries:
-                    raise RuntimeError(f"HTTP {r.status_code} after {attempt} attempts")
-                await asyncio.sleep(self._backoff(attempt, r.headers.get("Retry-After")))
-                continue
-            if r.status_code == 400 and "response_format" in r.text.lower() or (
-                    r.status_code == 400 and "json_schema" in r.text.lower()):
-                # provider can't do strict schemas: degrade one notch and retry immediately
-                cur = self._format_mode.get(model, "json_schema")
-                nxt = {"json_schema": "json_object", "json_object": "prompt"}.get(cur)
-                if nxt is None:
-                    raise RuntimeError(f"HTTP 400: {r.text[:200]}")
-                self._format_mode[model] = nxt
-                meta.degraded_format = nxt
-                attempt -= 1  # free retry
-                continue
-            if r.status_code >= 400:
-                raise RuntimeError(f"HTTP {r.status_code}: {r.text[:200]}")  # non-retryable for this model
-
-            try:
-                data = r.json()
-                choice = data["choices"][0]
-                content = choice["message"].get("content") or ""
-                finish = choice.get("finish_reason")
-                meta.usage = data.get("usage") or {}
-            except Exception:  # noqa: BLE001
-                if attempt >= self.s.max_retries:
-                    raise RuntimeError("unparseable provider envelope")
-                await asyncio.sleep(self._backoff(attempt, None))
-                continue
+            content = ai.content if isinstance(ai.content, str) else "".join(
+                c.get("text", "") if isinstance(c, dict) else str(c) for c in ai.content)
+            finish = ai.response_metadata.get("finish_reason")
+            meta.usage = ai.response_metadata.get("token_usage") or {}
 
             if not content.strip() and finish == "length":
                 max_tokens = min(max_tokens * 2, 8000)  # reasoning ate the budget

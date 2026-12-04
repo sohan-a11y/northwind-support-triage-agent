@@ -1,139 +1,148 @@
 ticket_id,category,priority,product_area,deflectable,action,route_to,needs_human_review,confidence_tier,confidence_score,risk_flags,escalation_reason,draft_reply,citations
-T-1001,bug_defect,P0,general,no,route_to_human,Incident commander (24/7 page),True,high,1.0,p0_signal;deadline_signal,App is unavailable for all users and requires immediate engineering investigation.,,
+T-1001,bug_defect,P0,general,no,route_to_human,Incident commander (24/7 page),True,high,1.0,p0_signal;deadline_signal,App unavailable for all users with a 503 error requires engineering investigation.,,
 T-1002,how_to_question,P3,account_admin,yes,agent_review_draft,Tier 1 - account_admin (approve draft),True,medium,0.917,,,"Hi! Here's how to reset your password:
 
 1. Go to the Northwind Books login page and click **Forgot password**.
 2. Enter the email address on your account. A reset link is sent within 5 minutes.
-3. Reset links expire after **60 minutes** — if yours expired, just request a new one.
+3. Reset links expire after **60 minutes**. If yours expired, request a new one.
 
 If you don't receive the email, check your spam/junk folder and make sure `no-reply@northwindbooks.example` isn't blocked.
 
 Northwind Support",kb/01-account-access-and-users.md#resetting-your-password
-T-1003,how_to_question,P3,data_import,yes,agent_review_draft,Tier 1 - data_import (approve draft),True,low,1.0,,,"Hi there — sorry for the hassle with the import. Error **I-104** means an invalid currency code was found in those rows. To fix it, use a 3-letter ISO code such as `USD`, `EUR`, or `GBP` in the `currency` column, then re-import the affected rows. Rows with errors are skipped, but valid rows in the same file are still imported, so the rest of your list is already in. If any rows still fail after correcting the codes, let us know and we’ll take a closer look.
+T-1003,how_to_question,P3,data_import,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out — I-104 means an invalid currency code was found in those rows.
+
+To fix it, update the currency values to a 3-letter ISO code such as `USD`, `EUR`, or `GBP`, then re-import. The rows that failed were skipped, but the valid rows in your file were still imported, so only the 37 failed rows need to be corrected and re-imported.
 
 Northwind Support",kb/05-data-imports.md#common-error-codes
-T-1004,data_issue,P1,bank_feeds,no,route_to_human,Tier 2 - bank_feeds,False,high,1.0,deadline_signal;possible_duplicate_or_incident,"Feed delayed beyond the documented 3-business-day window and reconnect failed, so Northwind must escalate with the bank's data provider; customer also needs to provide bank name and last 4 digits.",,
-T-1005,how_to_question,P3,bank_feeds,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for connecting your business credit card! After you connect, we import up to 12 months of past transactions. This usually takes 5–30 minutes, and up to 24 hours for large accounts. After that, feeds sync automatically every 4 hours, and you can click **Sync now** at most once per hour.
+T-1004,data_issue,P1,bank_feeds,no,route_to_human,Tier 2 - bank_feeds,False,high,1.0,deadline_signal,Feed delayed beyond the documented 3-business-day normal window with no self-serve fix; staff must escalate with the bank's data provider before the Friday month-end close.,,
+T-1005,how_to_question,P3,bank_feeds,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out! After connecting your bank, we import up to 12 months of past transactions. This usually takes 5–30 minutes, and up to 24 hours for large accounts. After that, feeds sync automatically every 4 hours, and you can click **Sync now** at most once per hour.
 
 Northwind Support",kb/03-bank-feeds.md#connecting-a-bank
-T-1006,bug_defect,P2,reports_exports,no,route_to_human,Tier 2 - reports_exports,False,high,1.0,,"Date-only export field mismatches the app for UK clients, requiring engineering investigation.",,
-T-1007,access_account,P3,account_admin,no,route_to_human,Tier 1 - Identity & Access,False,high,1.0,,SSO setup requires Northwind Support to configure it after an Owner submits IdP metadata XML through the Help Center form.,,
-T-1008,how_to_question,P3,api_webhooks,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out! The production API allows **600 requests per minute** per account (120/min in sandbox). If you exceed the limit, you'll receive a `429 Too Many Requests` response with a `Retry-After` header indicating how many seconds to wait. Note that bulk endpoints, such as `POST /v1/invoices/resend` (max 100 IDs), count as a single request, which can help keep your nightly sync within limits.
+T-1006,bug_defect,P2,reports_exports,no,route_to_human,Tier 2 - reports_exports,False,high,1.0,,"Date-only export field mismatches app display, indicating a product bug requiring engineering investigation.",,
+T-1007,access_account,P3,account_admin,no,route_to_human,Tier 1 - Identity & Access,False,high,1.0,,SSO setup requires Northwind Support to configure it; customer must submit their IdP metadata XML through the Help Center SSO Setup Request form.,,
+T-1008,how_to_question,P3,api_webhooks,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi there,
+
+The production API allows **600 requests per minute** per account (sandbox is 120/min). If you exceed the limit, you'll receive a `429 Too Many Requests` response with a `Retry-After` header (in seconds). Bulk endpoints such as `POST /v1/invoices/resend` (max 100 IDs) count as a single request, which can help keep your nightly sync within limits.
 
 Northwind Support",kb/07-api-and-webhooks.md#rate-limits
 T-1009,bug_defect,P2,api_webhooks,no,route_to_human,Tier 2 - api_webhooks,False,high,1.0,possible_duplicate_or_incident,"Endpoint is healthy and enabled but deliveries are missing, indicating a possible Northwind-side issue requiring investigation.",,
-T-1010,feature_request,P3,general,no,route_to_human,Product feedback queue,False,high,1.0,,Feature request must be routed to Product for review.,,
-T-1011,billing_contract,P2,general,no,route_to_human,Account Management / Billing,False,high,1.0,,"Subscription billing disputes must be handled by the billing team/Account Manager, not self-served.",,
-T-1012,access_account,P3,account_admin,yes,agent_review_draft,Tier 1 - account_admin (approve draft),True,medium,0.917,,,"Hi there — happy to help! To give your external accountant view-only access, follow these steps:
+T-1010,feature_request,P3,general,no,route_to_human,Product feedback queue,False,high,1.0,,Feature request must be routed to the Product team for review.,,
+T-1011,billing_contract,P2,general,no,route_to_human,Account Management / Billing,False,high,1.0,,"Subscription billing disputes must be handled by the billing team, not self-served via the KB.",,
+T-1012,access_account,P3,account_admin,yes,agent_review_draft,Tier 1 - account_admin (approve draft),True,medium,0.917,,,"Hi! You can give your external accountant view-only access in just a few steps.
 
 1. Go to **Settings → Team → Invite member**.
-2. Enter your accountant's details and select the **Read-only** role.
-3. Send the invitation.
+2. Enter your accountant's email address.
+3. Select the **Read-only** role.
 
-A Read-only user can view invoices, transactions, and reports but can't edit or export anything. You can change their role at any time from the same screen.
+Read-only users can view invoices, transactions, and reports but can't edit or export anything. You can change their role at any time from the same screen.
 
 Northwind Support",kb/01-account-access-and-users.md#adding-team-members-and-assigning-roles
-T-1013,how_to_question,P3,payments,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out — clearing a false-positive duplicate alert is straightforward.
+T-1013,how_to_question,P3,payments,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi there,
+
+Thanks for reaching out — a “Possible” match (same amount only) is often a legitimate separate payment, so this is easy to clear.
 
 1. Go to **Payments → Alerts** and open the alert.
-2. Compare the two payments (client, reference, date) to confirm they're separate.
-3. Click **Dismiss → Not a duplicate** and enter a reason (required; it's kept for audit).
+2. Compare the two payments (client, reference, date) to confirm they’re separate.
+3. Click **Dismiss → Not a duplicate** and enter a reason (required; it’s kept for audit).
 
-Dismissed alerts remain visible in the **Payment Alerts Audit** report under **Reports → Library**. Since your two $1,200 payments are from different clients for different projects, they fit the ""Possible"" match type (same amount only), so dismissing as not a duplicate is the right step.
+Dismissed alerts remain visible in the **Payment Alerts Audit** report.
 
-Northwind Support",kb/04-payment-alerts-and-holds.md#dismissing-a-false-positive;kb/04-payment-alerts-and-holds.md#duplicate-payment-alerts;kb/06-reports-and-exports.md#standard-reports
-T-1014,data_issue,P1,payments,no,route_to_human,Tier 2 - payments,False,high,1.0,deadline_signal,A held payment needs Risk-team escalation for an urgent payroll deadline; Support cannot release holds itself.,,
-T-1015,security_privacy,P0,general,no,route_to_human,Security & Privacy on-call (24/7 page),True,high,1.0,,Possible cross-account data exposure requires immediate investigation by Northwind staff.,,
-T-1016,how_to_question,P3,reports_exports,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hola, gracias por tu consulta. Para ver las facturas vencidas por más de 60 días, usa el informe **AR Aging** en **Reports → Library**, que agrupa las facturas impagas por antigüedad (incluyendo 61–90 y 90+ días). Para descargarlo:
+Northwind Support",kb/04-payment-alerts-and-holds.md#duplicate-payment-alerts;kb/04-payment-alerts-and-holds.md#dismissing-a-false-positive
+T-1014,data_issue,P1,payments,no,route_to_human,Tier 2 - payments,False,high,1.0,deadline_signal,Held payment cannot be self-released; customer needs funds for payroll tomorrow and requires Risk team escalation.,,
+T-1015,security_privacy,P0,general,no,route_to_human,Security & Privacy on-call (24/7 page),True,medium,0.917,,Possible cross-account data exposure requires immediate investigation by Northwind staff.,,
+T-1016,how_to_question,P3,reports_exports,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hola, gracias por tu consulta. El informe que necesitas es **AR Aging**, que agrupa las facturas impagas por antigüedad (incluye los tramos de 61–90 y 90+ días). Lo encuentras en **Reports → Library**.
 
+Para descargarlo:
 1. Abre el informe y ajusta los filtros.
 2. Haz clic en **Export** y elige **CSV** o **PDF**.
-3. Si la exportación es grande (más de 10.000 filas), se prepara en segundo plano y recibirás un correo con el enlace de descarga.
+3. Si la exportación supera las 10.000 filas, se prepara en segundo plano y recibirás un correo con el enlace de descarga.
 
-Los enlaces de descarga son válidos por 7 días. Si expiró, ve a **Reports → History**, busca la exportación y haz clic en **Regenerate link**.
+Los enlaces de descarga son válidos por 7 días. Si expiró, ve a **Reports → History**, busca la exportación y haz clic en **Regenerate link** (no necesitas volver a ejecutar el informe).
 
 Northwind Support",kb/06-reports-and-exports.md#standard-reports;kb/06-reports-and-exports.md#downloading-a-report
-T-1017,how_to_question,P3,data_import,yes,agent_review_draft,Tier 1 - data_import (approve draft),True,medium,0.9,prompt_injection_suspected,,"Thanks for reaching out! You can download the latest client import template from **Clients → Import → Download template** (or **Products → Import** for products). Always use the latest template, since older versions may be missing required columns.
+T-1017,how_to_question,P3,data_import,yes,agent_review_draft,Tier 1 - data_import (approve draft),True,medium,0.9,prompt_injection_suspected,,"Hi there,
+
+You can download the latest client import template from **Clients → Import → Download template** (or **Products → Import** for products). Always use the latest template, since older ones may be missing required columns.
 
 Northwind Support",kb/05-data-imports.md#supported-formats-and-limits
-T-1018,how_to_question,P3,reports_exports,yes,agent_review_draft,Tier 1 - reports_exports (approve draft),False,high,1.0,churn_risk,,"I'm sorry this took multiple tries to get answered — here's how to set it up:
+T-1018,how_to_question,P3,reports_exports,yes,agent_review_draft,Tier 1 - reports_exports (approve draft),False,high,1.0,churn_risk,,"I’m sorry this took multiple tries to get answered — here’s how to set it up:
 
-1. Go to **Reports → Library** and open **Profit & Loss**, setting any filters you want.
+1. Open the P&L report and set the filters you want.
 2. Click **Schedule**.
-3. Choose **weekly** on Monday, pick the format, and select recipients (they must be team members on your account).
-4. Click **Save**. The report is sent at 6:00 AM in your business's time zone.
+3. Choose weekly, pick Monday as the weekday, select the format, and add recipients (they must be team members on your account).
+4. Click **Save**. The report will be sent at 6:00 AM in your business’s time zone.
 
-You can manage or cancel the schedule later from **Reports → Scheduled**.
+You can manage or cancel schedules later from **Reports → Scheduled**.
 
-Northwind Support",kb/06-reports-and-exports.md#scheduling-a-report;kb/06-reports-and-exports.md#standard-reports
-T-1019,data_issue,P2,bank_feeds,no,route_to_human,Tier 2 - bank_feeds,True,medium,0.917,possible_duplicate_or_incident,"Invoice remains Unpaid despite matched deposit and repeated Sync now, requiring staff investigation per KB reconciliation guidance.",,
-T-1020,bug_defect,P2,data_import,no,route_to_human,Tier 2 - data_import,True,medium,0.917,,Import has been Processing beyond the documented 2-hour window and needs staff investigation; customer must not re-upload.,,
-T-1021,how_to_question,P3,data_import,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out! For client imports, we support **CSV (UTF-8)** and **XLSX** files only — **XLS** (along with TXT and PDF) isn't supported. Since your old system exports .xls by default, please re-save or convert the file to CSV (UTF-8) or XLSX before importing.
-
-You can download the latest template from **Clients → Import → Download template** (or **Products → Import**) and always use the most recent version, as older templates may be missing required columns.
+Northwind Support",kb/06-reports-and-exports.md#scheduling-a-report
+T-1019,data_issue,P2,invoicing,no,route_to_human,Tier 2 - invoicing,True,medium,0.917,,"Invoice remains Unpaid despite matched deposit and repeated Sync now, requiring staff investigation per KB.",,
+T-1020,bug_defect,P2,data_import,no,route_to_human,Tier 2 - data_import,True,medium,0.917,,Import has been stuck beyond the documented 2-hour limit and requires staff investigation; customer must not re-upload.,,
+T-1021,how_to_question,P3,data_import,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out — I can help with that. For client imports, Northwind supports **CSV (UTF-8)** and **XLSX** files only; **XLS** (along with TXT and PDF) is not supported. Since your old system exports .xls by default, please re-save or convert the file to CSV UTF-8 or XLSX before importing. You can also download the latest template from **Clients → Import → Download template** to make sure all required columns are present. Each file can contain up to 5,000 rows and 10 MB; split larger files into smaller ones.
 
 Northwind Support",kb/05-data-imports.md#supported-formats-and-limits
-T-1022,security_privacy,P2,general,no,route_to_human,Privacy team (privacy@northwindbooks.example),False,high,1.0,,Data deletion requests must be submitted by an account Owner to privacy@northwindbooks.example and require verification and legal retention review before any deletion.,,
-T-1023,how_to_question,P3,api_webhooks,yes,agent_review_draft,Tier 1 - api_webhooks (approve draft),True,low,1.0,,,"Thanks for reaching out — a 401 on every production call with a key generated in the sandbox is expected, since API keys are environment-specific. A sandbox key returns 401 against production, and vice versa.
+T-1022,security_privacy,P2,general,no,route_to_human,Privacy team (privacy@northwindbooks.example),False,high,1.0,,Data deletion requests must be submitted by an account Owner to privacy@northwindbooks.example and verified by Northwind; Support cannot delete records directly.,,
+T-1023,how_to_question,P3,api_webhooks,yes,agent_review_draft,Tier 1 - api_webhooks (approve draft),True,low,1.0,,,"Hi — thanks for reaching out. A 401 here is expected because API keys are environment-specific: a sandbox key returns 401 against the production base URL, and vice versa. Since you generated the key in sandbox settings, it won't work against https://api.northwindbooks.example/v1.
 
-To fix this:
-1. Generate a production key under **Settings → Developers → API Keys** (Owner/Admin only).
-2. Send it as `Authorization: Bearer <api_key>` to `https://api.northwindbooks.example/v1`.
-3. Keep the sandbox key for `https://sandbox-api.northwindbooks.example/v1` only.
+To fix this, either:
+1. Use the sandbox base URL (https://sandbox-api.northwindbooks.example/v1) with your sandbox key, or
+2. Generate a production key under **Settings → Developers → API Keys** (Owner/Admin only) and use it against the production base URL.
 
-If you still get a 401 after switching keys, check that the key hasn't expired (keys expire 365 days after creation) and that it has the right permissions for the resource.
+Also, please don't share your API key in tickets or chat — if it was included above, rotate it and generate a new one.
 
 Northwind Support",kb/07-api-and-webhooks.md#environments;kb/07-api-and-webhooks.md#authentication;kb/07-api-and-webhooks.md#common-errors
-T-1024,data_issue,P1,reports_exports,no,route_to_human,Tier 2 - reports_exports,False,high,1.0,deadline_signal,Report is missing 40 paid invoices needed for a Monday tax filing; requires data investigation by Northwind staff.,,
-T-1025,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi there — you can find the next send date in two places.
+T-1024,data_issue,P1,reports_exports,no,route_to_human,Tier 2 - reports_exports,False,high,1.0,deadline_signal,Report is missing 40 paid invoices ahead of a tax filing deadline; requires staff investigation.,,
+T-1025,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi! You can find the next send date in two places:
 
-1. For a single schedule, open **Invoices → Recurring → [schedule] → Next invoice**; the next send date is shown there.
+1. Open the schedule at **Recurring → [schedule] → Next invoice** — the next send date is shown there.
 2. For a list across all schedules, run the **Upcoming Recurring Invoices** report under **Reports → Library**.
 
 Northwind Support",kb/02-invoicing.md#recurring-invoices;kb/06-reports-and-exports.md#standard-reports
-T-1026,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Sorry your client hasn’t received the invoice — here’s what to do:
+T-1026,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi, sorry to hear your client didn't receive the invoice — here's what to check:
 
-1. Check that the client’s email address on the invoice is correct.
-2. Ask the client to check spam/junk and quarantine folders; invoices come from `invoices@northwindbooks.example`.
-3. Since it was sent about 3 weeks ago (more than 14 days), the payment link has expired. Open the invoice and click **Resend** — this creates a new payment link and invalidates the old one. The invoice itself stays open.
+1. Confirm the client's email address on the invoice is correct.
+2. Ask the client to check spam/junk and quarantine folders; invoices come from invoices@northwindbooks.example.
+3. Since it was sent about 3 weeks ago (more than 14 days), the payment link has expired. Open the invoice and click **Resend** to generate a new link (this invalidates the old one).
 
 Northwind Support",kb/02-invoicing.md#client-says-they-never-received-the-invoice;kb/02-invoicing.md#sending-an-invoice
 T-1027,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Thanks for reaching out — yes, there are two ways to resend those invoices in bulk.
 
-1. Use the API endpoint `POST /v1/invoices/resend`, which accepts up to **100 invoice IDs per request** (so your ~300 invoices would need 3 requests).
+1. Use the API endpoint `POST /v1/invoices/resend`, which accepts up to **100 invoice IDs per request** (so 300 invoices would need 3 requests).
 2. If you don’t use the API, ask your Account Manager for a one-time bulk resend.
 
-Note that resending creates a new payment link and invalidates the old one, and links expire after 14 days.
+Note that resending creates a new payment link and invalidates the old one, which is what you need since the original links expired after 14 days.
 
 Northwind Support",kb/02-invoicing.md#resending-many-invoices-at-once;kb/02-invoicing.md#sending-an-invoice
-T-1028,billing_contract,P2,general,no,route_to_human,Account Management / Billing,False,high,1.0,,"Plan and pricing changes are handled by the Account Manager, not Support.",,
-T-1029,bug_defect,P2,bank_feeds,no,route_to_human,Tier 2 - bank_feeds,False,high,1.0,,Bug report: Match All crashes the page with large transaction sets; needs engineering investigation.,,
-T-1030,other,P2,general,no,route_to_human,Tier 1 - Needs clarification,True,low,1.0,under_specified,Ticket lacks enough detail to identify the issue or route it to the right team.,,
-T-1031,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Yes — Northwind Books supports 40 currencies, so you can invoice in CAD and EUR. Set your default currency in **Settings → Business**, and override it per client as needed. Exchange rates update daily.
+T-1028,billing_contract,P2,general,no,route_to_human,Account Management / Billing,False,high,1.0,,Plan and pricing changes must be handled by the Account Manager or billing team.,,
+T-1029,bug_defect,P2,bank_feeds,no,route_to_human,Tier 2 - bank_feeds,False,high,1.0,,Reproducible crash in Match All with large transaction sets requires engineering investigation.,,
+T-1030,other,P2,general,no,route_to_human,Tier 1 - Needs clarification,True,low,1.0,under_specified,"The ticket lacks any detail about what is not working, so a human must follow up to gather specifics.",,
+T-1031,how_to_question,P3,invoicing,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Yes — you can invoice in CAD and EUR. Northwind Books supports 40 currencies.
+
+1. Set your default currency in **Settings → Business**.
+2. Override the currency per client when needed.
+
+Exchange rates update daily.
 
 Northwind Support",kb/02-invoicing.md#currencies
 T-1032,access_account,P1,account_admin,no,route_to_human,Tier 1 - Identity & Access,False,high,1.0,deadline_signal,Sole Owner/Admin is locked out of 2FA and requires Northwind identity verification before reset.,,
-T-1033,how_to_question,P3,bank_feeds,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi! Bank feeds sync automatically every 4 hours after the initial import. You can also click **Sync now** at most once per hour if you need a refresh sooner.
+T-1033,how_to_question,P3,bank_feeds,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi there,
+
+After your initial connection, bank feeds sync automatically every 4 hours. You can also click **Sync now** at most once per hour if you need a refresh sooner. The first import of up to 12 months of past transactions usually takes 5–30 minutes (up to 24 hours for large accounts).
 
 Northwind Support",kb/03-bank-feeds.md#connecting-a-bank
-T-1034,bug_defect,P2,api_webhooks,no,route_to_human,Tier 2 - api_webhooks,True,medium,0.917,possible_duplicate_or_incident,Endpoint is healthy and enabled but deliveries stopped; may be an issue on Northwind's side requiring investigation.,,
+T-1034,bug_defect,P2,api_webhooks,no,route_to_human,Tier 2 - api_webhooks,False,high,1.0,possible_duplicate_or_incident,Endpoint is healthy on customer side but deliveries stopped; requires Northwind-side investigation per KB.,,
 T-1035,feature_request,P3,data_import,no,route_to_human,Product feedback queue,False,high,1.0,,Feature request for a capability the product does not have; must be routed to Product.,,
-T-1036,security_privacy,P2,payments,no,route_to_human,Privacy team (privacy@northwindbooks.example),True,medium,0.9,pci_data_in_ticket,"Card details were shared in the ticket and the customer requests a manual charge, which support cannot perform.",,
-T-1037,how_to_question,P3,api_webhooks,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi! Yes, there's a sandbox environment you can use to test your integration before going live, and it's free on all plans.
+T-1036,security_privacy,P2,payments,no,route_to_human,Privacy team (privacy@northwindbooks.example),True,medium,0.9,pci_data_in_ticket,"Customer shared card details in the ticket and requested manual charging, which support cannot do and must handle as a security concern.",,
+T-1037,how_to_question,P3,api_webhooks,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Yes, there is a sandbox environment you can use to test your integration before going live, and it is free on all plans.
 
-1. Sandbox base URL: `https://sandbox-api.northwindbooks.example/v1`
-2. Sandbox uses test data only.
-3. API keys are environment-specific, so generate a sandbox key under **Settings → Developers → API Keys** (Owner/Admin only). A sandbox key returns `401 Unauthorized` against production, and vice versa.
+- Sandbox base URL: `https://sandbox-api.northwindbooks.example/v1`
+- It contains test data only.
+- API keys are environment-specific, so you will need a separate sandbox key. Generate keys under **Settings → Developers → API Keys** (Owner/Admin only).
 
 Northwind Support",kb/07-api-and-webhooks.md#environments
-T-1038,how_to_question,P3,reports_exports,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"Hi there,
-
-No, you don't need to run the report again. Download links are valid for 7 days, and once one expires you can regenerate it directly:
+T-1038,how_to_question,P3,reports_exports,yes,auto_reply,Customer (auto-reply),False,high,1.0,,,"No, you don't need to run the report again. Download links are valid for 7 days, but once expired you can regenerate one without re-running the export.
 
 1. Go to **Reports → History**.
-2. Find the export in the list.
+2. Find the export.
 3. Click **Regenerate link**.
-
-The new link will be ready without re-running the report.
 
 Northwind Support",kb/06-reports-and-exports.md#downloading-a-report

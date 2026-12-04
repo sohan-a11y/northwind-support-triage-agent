@@ -19,8 +19,10 @@ GOOD_TRIAGE = dict(rationale="how-to", intents=[{"summary": "s", "category": "ho
 
 
 def completion(content: str, finish="stop", usage=None):
-    return httpx.Response(200, json={"choices": [{"message": {"content": content}, "finish_reason": finish}],
-                                      "usage": usage or {"prompt_tokens": 10, "completion_tokens": 5}})
+    return httpx.Response(200, json={
+        "id": "chatcmpl-test", "object": "chat.completion", "created": 0, "model": "beam-contributor",
+        "choices": [{"index": 0, "message": {"role": "assistant", "content": content}, "finish_reason": finish}],
+        "usage": usage or {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}})
 
 
 def settings(**kw) -> Settings:
@@ -97,7 +99,8 @@ async def test_invalid_enum_triggers_repair_turn_with_error():
 async def test_truncated_reasoning_gets_bigger_budget():
     sc = Script(completion("", finish="length"), completion(json.dumps(GOOD_TRIAGE)))
     await call(sc)
-    assert sc.requests[1]["max_tokens"] > sc.requests[0]["max_tokens"]
+    mt = lambda r: r.get("max_completion_tokens", r.get("max_tokens"))  # noqa: E731
+    assert mt(sc.requests[1]) > mt(sc.requests[0])
 
 
 async def test_schema_unsupported_degrades_to_json_object():

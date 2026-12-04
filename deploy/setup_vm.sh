@@ -6,7 +6,10 @@
 set -euo pipefail
 python3 -m venv --help >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip)
 python3 -m venv .venv
-.venv/bin/pip install -q -r requirements.txt
+.venv/bin/pip install -q -r requirements-ml.txt
+# Pre-download the embedding model (~120 MB) so the first request isn't slow.
+.venv/bin/python -c "from triage.retrieval import FastEmbedEmbeddings as E;E(cache_dir='.cache/models').embed_query('warm')" \
+  || echo "embedding model unavailable: hybrid retrieval will run as BM25 only"
 mkdir -p .cache && chmod 600 .env
 sudo cp deploy/triage.service /etc/systemd/system/triage.service
 sudo sed -i "s#/home/ubuntu/support-triage-agent#$(pwd)#g; s#User=ubuntu#User=$(whoami)#" /etc/systemd/system/triage.service

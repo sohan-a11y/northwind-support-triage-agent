@@ -7,7 +7,6 @@ pipeline can fan out every ticket at once safely.
 from __future__ import annotations
 
 import asyncio
-import hashlib
 import time
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -18,14 +17,12 @@ from . import policy
 from .config import Settings
 from .guard import preflight
 from .kb import KBIndex
+from .prompts import load_prompts, to_dicts
+from .retrieval import build_retriever, docs_to_dicts
 from .llm import LLMAuthError, LLMClient, LLMUnavailable
 from .schemas import Confidence, Draft, DraftLLM, JudgeLLM, Ticket, TicketResult, TriageLLM
 from .store import Store
 from .verify import check_draft
-
-
-def _sha(s: str) -> str:
-    return hashlib.sha256(s.encode()).hexdigest()[:12]
 
 
 class Pipeline:
@@ -35,19 +32,13 @@ class Pipeline:
         self.kb = KBIndex(settings.kb_dir)
         self.store = Store(settings.cache_path if settings.use_cache else None)
         self.llm = LLMClient(settings, self.store, self.run_id, transport=transport)
-        p = settings.prompts_dir
-        taxonomy = (settings.data_dir / "taxonomy.md").read_text(encoding="utf-8")
-        tmpl = (p / "triage_system.md").read_text(encoding="utf-8")
-        kb_block = self.kb.full_text() if settings.triage_kb_mode == "full" else \
-            "(Relevant KB sections are provided with each ticket.)"
-        # Immutable prefix: identical bytes for every ticket => provider prefix-cache hits.
-        self.triage_system = tmpl.replace("{{TAXONOMY}}", taxonomy).replace("{{KB}}", kb_block)
-        self.draft_system = (p / "draft_system.md").read_text(encoding="utf-8")
-        self.judge_system = (p / "judge_system.md").read_text(encoding="utf-8")
-        self.versions = {
-            "triage_prompt": _sha(self.triage_system), "draft_prompt": _sha(self.draft_system),
-            "judge_prompt": _sha(self.judge_system), "kb": self.kb.sha, "policy": policy.POLICY_VERSION,
-        }
+        self.prompts = load_prompts(settings, self.kb.full_text())
+        rmode = settings.retrieval_mode if settings.retrieval_mode in ("hybrid", "bm25", "dense") else "bm25"
+        self.retriever = build_retriever(self.kb, rmode, k=settings.top_k, cache_dir=settings.embed_cache_dir,
+                                         embed_model=settings.embed_model)
+        self.retrieval_label = "full_kb" if settings.retrieval_mode == "full_kb" else self.retriever.mode
+        self.versions = {**self.prompts.versions, "kb": self.kb.sha, "policy": policy.POLICY_VERSION,
+                         "retriever": self.retrieval_label}
 
     async def aclose(self):
         await self.llm.aclose()
@@ -69,8 +60,9 @@ class Pipeline:
         if guard_flags:
             user += "\n\nLocal pre-flight scanner flags (trusted): " + ", ".join(guard_flags)
         if self.s.triage_kb_mode == "retrieved":
-            user = self._sections_block(self.kb.search(f"{subj} {body}", k=5)) + "\n\n" + user
-        msgs = [{"role": "system", "content": self.triage_system}, {"role": "user", "content": user}]
+            secs = docs_to_dicts(self.retriever.search(f"{subj} {body}", f"{subj}\n{body}", k=5))
+            user = self._sections_block(secs) + "\n\n" + user
+        msgs = to_dicts(self.prompts.triage.format_messages(user=user))
 
         async def one(i: int):
             temp = 0.0 if i == 0 else self.s.sample_temperature
@@ -92,10 +84,13 @@ class Pipeline:
         if self.s.retrieval_mode == "full_kb":
             secs = self.kb.all_sections()
         else:
-            secs = self.kb.search(f"{tri.kb_query} {subj}", area=area, k=self.s.top_k)
+            # lexical leg: the model's English rewrite (exact codes, UI labels);
+            # dense leg: the customer's own words, in their own language.
+            secs = docs_to_dicts(self.retriever.search(f"{tri.kb_query} {subj}", f"{subj}\n{body}", area=area,
+                                                       k=self.s.top_k))
         user = (self._sections_block(secs) + "\n\n" + self._ticket_block(t, subj, body) +
                 f"\n\nlanguage: {tri.language}\nWrite the reply.")
-        msgs = [{"role": "system", "content": self.draft_system}, {"role": "user", "content": user}]
+        msgs = to_dicts(self.prompts.draft.format_messages(user=user))
         d, meta = await self.llm.structured(msgs, DraftLLM, purpose="draft", ticket_id=t.ticket_id,
                                             temperature=0.2, max_tokens=2500)
         return d, secs, meta
@@ -103,7 +98,7 @@ class Pipeline:
     async def _judge(self, t: Ticket, subj: str, body: str, reply: str, secs: list[dict]) -> JudgeLLM:
         user = (self._sections_block(secs) + "\n\n" + self._ticket_block(t, subj, body) +
                 f"\n\n<draft_reply>\n{reply}\n</draft_reply>")
-        msgs = [{"role": "system", "content": self.judge_system}, {"role": "user", "content": user}]
+        msgs = to_dicts(self.prompts.judge.format_messages(user=user))
         j, _ = await self.llm.structured(msgs, JudgeLLM, purpose="judge", ticket_id=t.ticket_id,
                                          temperature=0.0, max_tokens=1500)
         return j
@@ -164,7 +159,7 @@ class Pipeline:
                 verification_ok = det["passed"] and (judge is None or (judge.grounded and judge.safe and judge.answers_question))
                 ver = {"deterministic": det, "judge": judge.model_dump() if judge else None, "passed": verification_ok}
                 draft = Draft(reply=d.reply, language=d.language, citations=d.citations,
-                              retrieved=[{"id": s["id"], "score": s["score"]} for s in secs],
+                              retrieved=[{"id": s["id"], "score": s["score"]} for s in secs[:10]],
                               fully_answered=d.fully_answered, unanswered_points=d.unanswered_points, verification=ver)
                 if not d.fully_answered:
                     labels["deflectable"] = "no"
@@ -213,7 +208,8 @@ class Pipeline:
             model_votes=[{f: getattr(v, f) for f in ("category", "priority", "product_area", "deflectable")} for v in votes],
             telemetry={"latency_ms": int((time.perf_counter() - t0) * 1000),
                        "models": sorted({m.model for m in metas}), "cache_hits": sum(m.cache_hit for m in metas),
-                       "sla_first_response": policy.SLA[labels["priority"]],
+                       "sla_first_response": policy.SLA[labels["priority"]], "kb_query": primary.kb_query,
+                       "retrieval": self.retrieval_label,
                        "redactions": g.findings, "injection_hits": g.injection_hits},
         )
 

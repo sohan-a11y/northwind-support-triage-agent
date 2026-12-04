@@ -1,0 +1,595 @@
+{
+  "metrics": {
+    "bm25 / raw": {
+      "article": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      }
+    },
+    "bm25 / rewritten": {
+      "article": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "n": 25
+      }
+    },
+    "dense / raw": {
+      "article": {
+        "hit@1": 0.76,
+        "hit@3": 0.88,
+        "mrr": 0.828,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.76,
+        "hit@3": 0.92,
+        "mrr": 0.835,
+        "n": 25
+      }
+    },
+    "dense / rewritten": {
+      "article": {
+        "hit@1": 0.88,
+        "hit@3": 0.92,
+        "mrr": 0.913,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.84,
+        "hit@3": 0.92,
+        "mrr": 0.893,
+        "n": 25
+      }
+    },
+    "hybrid RRF / raw+raw": {
+      "article": {
+        "hit@1": 0.92,
+        "hit@3": 1.0,
+        "mrr": 0.947,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.973,
+        "n": 25
+      }
+    },
+    "hybrid RRF / rewritten+raw": {
+      "article": {
+        "hit@1": 0.92,
+        "hit@3": 0.96,
+        "mrr": 0.943,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.96,
+        "hit@3": 0.96,
+        "mrr": 0.97,
+        "n": 25
+      }
+    },
+    "hybrid convex / raw+raw": {
+      "article": {
+        "hit@1": 0.92,
+        "hit@3": 1.0,
+        "mrr": 0.96,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      }
+    },
+    "hybrid convex / rewritten+raw (production)": {
+      "article": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "n": 25
+      }
+    },
+    "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": {
+      "article": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "n": 25
+      },
+      "section": {
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "mrr": 1.0,
+        "n": 25
+      }
+    }
+  },
+  "multilingual": {
+    "en": {
+      "bm25": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      },
+      "dense": {
+        "hit@1": 0.76,
+        "hit@3": 0.92,
+        "mrr": 0.835,
+        "n": 25
+      },
+      "hybrid RRF": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.973,
+        "n": 25
+      },
+      "hybrid convex": {
+        "hit@1": 0.96,
+        "hit@3": 1.0,
+        "mrr": 0.98,
+        "n": 25
+      }
+    },
+    "de": {
+      "bm25": {
+        "hit@1": 0.4,
+        "hit@3": 0.48,
+        "mrr": 0.427,
+        "n": 25
+      },
+      "dense": {
+        "hit@1": 0.64,
+        "hit@3": 0.88,
+        "mrr": 0.76,
+        "n": 25
+      },
+      "hybrid RRF": {
+        "hit@1": 0.56,
+        "hit@3": 0.8,
+        "mrr": 0.695,
+        "n": 25
+      },
+      "hybrid convex": {
+        "hit@1": 0.56,
+        "hit@3": 0.88,
+        "mrr": 0.723,
+        "n": 25
+      }
+    },
+    "es": {
+      "bm25": {
+        "hit@1": 0.48,
+        "hit@3": 0.48,
+        "mrr": 0.514,
+        "n": 25
+      },
+      "dense": {
+        "hit@1": 0.72,
+        "hit@3": 0.84,
+        "mrr": 0.795,
+        "n": 25
+      },
+      "hybrid RRF": {
+        "hit@1": 0.52,
+        "hit@3": 0.84,
+        "mrr": 0.68,
+        "n": 25
+      },
+      "hybrid convex": {
+        "hit@1": 0.56,
+        "hit@3": 0.76,
+        "mrr": 0.693,
+        "n": 25
+      }
+    },
+    "hi": {
+      "bm25": {
+        "hit@1": 0.44,
+        "hit@3": 0.44,
+        "mrr": 0.448,
+        "n": 25
+      },
+      "dense": {
+        "hit@1": 0.6,
+        "hit@3": 0.76,
+        "mrr": 0.693,
+        "n": 25
+      },
+      "hybrid RRF": {
+        "hit@1": 0.44,
+        "hit@3": 0.68,
+        "mrr": 0.59,
+        "n": 25
+      },
+      "hybrid convex": {
+        "hit@1": 0.48,
+        "hit@3": 0.76,
+        "mrr": 0.643,
+        "n": 25
+      }
+    }
+  },
+  "per_ticket": {
+    "T-1003": {
+      "gold": [
+        "05-data-imports.md#common-error-codes"
+      ],
+      "bm25 / raw": "05-data-imports.md#common-error-codes",
+      "bm25 / rewritten": "05-data-imports.md#common-error-codes",
+      "dense / raw": "05-data-imports.md#common-error-codes",
+      "dense / rewritten": "05-data-imports.md#common-error-codes",
+      "hybrid RRF / raw+raw": "05-data-imports.md#common-error-codes",
+      "hybrid RRF / rewritten+raw": "05-data-imports.md#common-error-codes",
+      "hybrid convex / raw+raw": "05-data-imports.md#common-error-codes",
+      "hybrid convex / rewritten+raw (production)": "05-data-imports.md#common-error-codes",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "05-data-imports.md#common-error-codes"
+    },
+    "T-1006": {
+      "gold": [
+        "06-reports-and-exports.md#dates-and-time-zones-in-exports"
+      ],
+      "bm25 / raw": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "bm25 / rewritten": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "dense / raw": "03-bank-feeds.md#delayed-for-a-long-time",
+      "dense / rewritten": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "hybrid RRF / raw+raw": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "hybrid RRF / rewritten+raw": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "hybrid convex / raw+raw": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "hybrid convex / rewritten+raw (production)": "06-reports-and-exports.md#dates-and-time-zones-in-exports",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "06-reports-and-exports.md#dates-and-time-zones-in-exports"
+    },
+    "T-1007": {
+      "gold": [
+        "01-account-access-and-users.md#single-sign-on-sso"
+      ],
+      "bm25 / raw": "01-account-access-and-users.md#single-sign-on-sso",
+      "bm25 / rewritten": "01-account-access-and-users.md#single-sign-on-sso",
+      "dense / raw": "01-account-access-and-users.md#single-sign-on-sso",
+      "dense / rewritten": "01-account-access-and-users.md#single-sign-on-sso",
+      "hybrid RRF / raw+raw": "01-account-access-and-users.md#single-sign-on-sso",
+      "hybrid RRF / rewritten+raw": "01-account-access-and-users.md#single-sign-on-sso",
+      "hybrid convex / raw+raw": "01-account-access-and-users.md#single-sign-on-sso",
+      "hybrid convex / rewritten+raw (production)": "01-account-access-and-users.md#single-sign-on-sso",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "01-account-access-and-users.md#single-sign-on-sso"
+    },
+    "T-1008": {
+      "gold": [
+        "07-api-and-webhooks.md#rate-limits"
+      ],
+      "bm25 / raw": "07-api-and-webhooks.md#rate-limits",
+      "bm25 / rewritten": "07-api-and-webhooks.md#rate-limits",
+      "dense / raw": "07-api-and-webhooks.md#rate-limits",
+      "dense / rewritten": "07-api-and-webhooks.md#rate-limits",
+      "hybrid RRF / raw+raw": "07-api-and-webhooks.md#rate-limits",
+      "hybrid RRF / rewritten+raw": "07-api-and-webhooks.md#rate-limits",
+      "hybrid convex / raw+raw": "07-api-and-webhooks.md#rate-limits",
+      "hybrid convex / rewritten+raw (production)": "07-api-and-webhooks.md#rate-limits",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "07-api-and-webhooks.md#rate-limits"
+    },
+    "T-1009": {
+      "gold": [
+        "07-api-and-webhooks.md#webhooks"
+      ],
+      "bm25 / raw": "07-api-and-webhooks.md#webhooks",
+      "bm25 / rewritten": "07-api-and-webhooks.md#webhooks",
+      "dense / raw": "07-api-and-webhooks.md#webhooks",
+      "dense / rewritten": "07-api-and-webhooks.md#webhooks",
+      "hybrid RRF / raw+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid RRF / rewritten+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / raw+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / rewritten+raw (production)": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "07-api-and-webhooks.md#webhooks"
+    },
+    "T-1013": {
+      "gold": [
+        "04-payment-alerts-and-holds.md#dismissing-a-false-positive",
+        "04-payment-alerts-and-holds.md#duplicate-payment-alerts"
+      ],
+      "bm25 / raw": "04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+      "bm25 / rewritten": "04-payment-alerts-and-holds.md#dismissing-a-false-positive",
+      "dense / raw": "04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+      "dense / rewritten": "04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+      "hybrid RRF / raw+raw": "04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+      "hybrid RRF / rewritten+raw": "04-payment-alerts-and-holds.md#dismissing-a-false-positive",
+      "hybrid convex / raw+raw": "04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+      "hybrid convex / rewritten+raw (production)": "04-payment-alerts-and-holds.md#dismissing-a-false-positive",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "04-payment-alerts-and-holds.md#dismissing-a-false-positive"
+    },
+    "T-1015": {
+      "gold": [
+        "08-support-policies.md#priority-definitions-and-response-targets",
+        "08-support-policies.md#security"
+      ],
+      "bm25 / raw": "08-support-policies.md#security",
+      "bm25 / rewritten": "08-support-policies.md#security",
+      "dense / raw": "02-invoicing.md#client-says-they-never-received-the-invoice",
+      "dense / rewritten": "02-invoicing.md#client-says-they-never-received-the-invoice",
+      "hybrid RRF / raw+raw": "02-invoicing.md#client-says-they-never-received-the-invoice",
+      "hybrid RRF / rewritten+raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid convex / raw+raw": "02-invoicing.md#client-says-they-never-received-the-invoice",
+      "hybrid convex / rewritten+raw (production)": "08-support-policies.md#security",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "08-support-policies.md#security"
+    },
+    "T-1016": {
+      "gold": [
+        "06-reports-and-exports.md#downloading-a-report",
+        "06-reports-and-exports.md#standard-reports"
+      ],
+      "bm25 / raw": "06-reports-and-exports.md#standard-reports",
+      "bm25 / rewritten": "06-reports-and-exports.md#downloading-a-report",
+      "dense / raw": "03-bank-feeds.md#delayed-for-a-long-time",
+      "dense / rewritten": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid RRF / raw+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid RRF / rewritten+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / raw+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / rewritten+raw (production)": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "06-reports-and-exports.md#standard-reports"
+    },
+    "T-1017": {
+      "gold": [
+        "05-data-imports.md#supported-formats-and-limits"
+      ],
+      "bm25 / raw": "05-data-imports.md#supported-formats-and-limits",
+      "bm25 / rewritten": "05-data-imports.md#supported-formats-and-limits",
+      "dense / raw": "05-data-imports.md#required-columns-client-import",
+      "dense / rewritten": "05-data-imports.md#supported-formats-and-limits",
+      "hybrid RRF / raw+raw": "05-data-imports.md#supported-formats-and-limits",
+      "hybrid RRF / rewritten+raw": "05-data-imports.md#supported-formats-and-limits",
+      "hybrid convex / raw+raw": "05-data-imports.md#supported-formats-and-limits",
+      "hybrid convex / rewritten+raw (production)": "05-data-imports.md#supported-formats-and-limits",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "05-data-imports.md#supported-formats-and-limits"
+    },
+    "T-1018": {
+      "gold": [
+        "06-reports-and-exports.md#scheduling-a-report"
+      ],
+      "bm25 / raw": "06-reports-and-exports.md#scheduling-a-report",
+      "bm25 / rewritten": "06-reports-and-exports.md#scheduling-a-report",
+      "dense / raw": "06-reports-and-exports.md#scheduling-a-report",
+      "dense / rewritten": "06-reports-and-exports.md#scheduling-a-report",
+      "hybrid RRF / raw+raw": "06-reports-and-exports.md#scheduling-a-report",
+      "hybrid RRF / rewritten+raw": "06-reports-and-exports.md#scheduling-a-report",
+      "hybrid convex / raw+raw": "06-reports-and-exports.md#scheduling-a-report",
+      "hybrid convex / rewritten+raw (production)": "06-reports-and-exports.md#scheduling-a-report",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "06-reports-and-exports.md#scheduling-a-report"
+    },
+    "T-1019": {
+      "gold": [
+        "03-bank-feeds.md#reconciliation",
+        "04-payment-alerts-and-holds.md#notification-settings"
+      ],
+      "bm25 / raw": "03-bank-feeds.md#reconciliation",
+      "bm25 / rewritten": "03-bank-feeds.md#reconciliation",
+      "dense / raw": "04-payment-alerts-and-holds.md#notification-settings",
+      "dense / rewritten": "03-bank-feeds.md#reconciliation",
+      "hybrid RRF / raw+raw": "04-payment-alerts-and-holds.md#notification-settings",
+      "hybrid RRF / rewritten+raw": "04-payment-alerts-and-holds.md#notification-settings",
+      "hybrid convex / raw+raw": "04-payment-alerts-and-holds.md#notification-settings",
+      "hybrid convex / rewritten+raw (production)": "04-payment-alerts-and-holds.md#notification-settings",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "03-bank-feeds.md#reconciliation"
+    },
+    "T-1022": {
+      "gold": [
+        "08-support-policies.md#things-support-can-t-do-through-a-ticket"
+      ],
+      "bm25 / raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "bm25 / rewritten": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "dense / raw": "01-account-access-and-users.md#resetting-your-password",
+      "dense / rewritten": "01-account-access-and-users.md#resetting-your-password",
+      "hybrid RRF / raw+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid RRF / rewritten+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / raw+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / rewritten+raw (production)": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "08-support-policies.md#things-support-can-t-do-through-a-ticket"
+    },
+    "T-1023": {
+      "gold": [
+        "07-api-and-webhooks.md#authentication",
+        "07-api-and-webhooks.md#common-errors",
+        "07-api-and-webhooks.md#environments"
+      ],
+      "bm25 / raw": "07-api-and-webhooks.md#environments",
+      "bm25 / rewritten": "07-api-and-webhooks.md#environments",
+      "dense / raw": "07-api-and-webhooks.md#authentication",
+      "dense / rewritten": "07-api-and-webhooks.md#common-errors",
+      "hybrid RRF / raw+raw": "07-api-and-webhooks.md#authentication",
+      "hybrid RRF / rewritten+raw": "07-api-and-webhooks.md#authentication",
+      "hybrid convex / raw+raw": "07-api-and-webhooks.md#authentication",
+      "hybrid convex / rewritten+raw (production)": "07-api-and-webhooks.md#authentication",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "07-api-and-webhooks.md#authentication"
+    },
+    "T-1024": {
+      "gold": [
+        "06-reports-and-exports.md#standard-reports"
+      ],
+      "bm25 / raw": "06-reports-and-exports.md#standard-reports",
+      "bm25 / rewritten": "06-reports-and-exports.md#standard-reports",
+      "dense / raw": "06-reports-and-exports.md#standard-reports",
+      "dense / rewritten": "06-reports-and-exports.md#standard-reports",
+      "hybrid RRF / raw+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid RRF / rewritten+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / raw+raw": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / rewritten+raw (production)": "06-reports-and-exports.md#standard-reports",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "06-reports-and-exports.md#standard-reports"
+    },
+    "T-1025": {
+      "gold": [
+        "02-invoicing.md#recurring-invoices"
+      ],
+      "bm25 / raw": "02-invoicing.md#recurring-invoices",
+      "bm25 / rewritten": "02-invoicing.md#recurring-invoices",
+      "dense / raw": "02-invoicing.md#recurring-invoices",
+      "dense / rewritten": "02-invoicing.md#recurring-invoices",
+      "hybrid RRF / raw+raw": "02-invoicing.md#recurring-invoices",
+      "hybrid RRF / rewritten+raw": "02-invoicing.md#recurring-invoices",
+      "hybrid convex / raw+raw": "02-invoicing.md#recurring-invoices",
+      "hybrid convex / rewritten+raw (production)": "02-invoicing.md#recurring-invoices",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "02-invoicing.md#recurring-invoices"
+    },
+    "T-1027": {
+      "gold": [
+        "02-invoicing.md#resending-many-invoices-at-once"
+      ],
+      "bm25 / raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "bm25 / rewritten": "02-invoicing.md#resending-many-invoices-at-once",
+      "dense / raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "dense / rewritten": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid RRF / raw+raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid RRF / rewritten+raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid convex / raw+raw": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid convex / rewritten+raw (production)": "02-invoicing.md#resending-many-invoices-at-once",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "02-invoicing.md#resending-many-invoices-at-once"
+    },
+    "T-1028": {
+      "gold": [
+        "08-support-policies.md#things-support-can-t-do-through-a-ticket"
+      ],
+      "bm25 / raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "bm25 / rewritten": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "dense / raw": "03-bank-feeds.md#delayed-for-a-long-time",
+      "dense / rewritten": "01-account-access-and-users.md#adding-team-members-and-assigning-roles",
+      "hybrid RRF / raw+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid RRF / rewritten+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / raw+raw": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / rewritten+raw (production)": "08-support-policies.md#things-support-can-t-do-through-a-ticket",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "08-support-policies.md#things-support-can-t-do-through-a-ticket"
+    },
+    "T-1031": {
+      "gold": [
+        "02-invoicing.md#currencies"
+      ],
+      "bm25 / raw": "05-data-imports.md#common-error-codes",
+      "bm25 / rewritten": "02-invoicing.md#currencies",
+      "dense / raw": "02-invoicing.md#currencies",
+      "dense / rewritten": "02-invoicing.md#currencies",
+      "hybrid RRF / raw+raw": "02-invoicing.md#currencies",
+      "hybrid RRF / rewritten+raw": "02-invoicing.md#currencies",
+      "hybrid convex / raw+raw": "02-invoicing.md#currencies",
+      "hybrid convex / rewritten+raw (production)": "02-invoicing.md#currencies",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "02-invoicing.md#currencies"
+    },
+    "T-1032": {
+      "gold": [
+        "01-account-access-and-users.md#two-factor-authentication-2fa"
+      ],
+      "bm25 / raw": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "bm25 / rewritten": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "dense / raw": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "dense / rewritten": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "hybrid RRF / raw+raw": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "hybrid RRF / rewritten+raw": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "hybrid convex / raw+raw": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "hybrid convex / rewritten+raw (production)": "01-account-access-and-users.md#two-factor-authentication-2fa",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "01-account-access-and-users.md#two-factor-authentication-2fa"
+    },
+    "T-1033": {
+      "gold": [
+        "03-bank-feeds.md#connecting-a-bank",
+        "03-bank-feeds.md#feed-statuses"
+      ],
+      "bm25 / raw": "03-bank-feeds.md#feed-statuses",
+      "bm25 / rewritten": "03-bank-feeds.md#feed-statuses",
+      "dense / raw": "03-bank-feeds.md#connecting-a-bank",
+      "dense / rewritten": "03-bank-feeds.md#delayed-for-a-long-time",
+      "hybrid RRF / raw+raw": "03-bank-feeds.md#connecting-a-bank",
+      "hybrid RRF / rewritten+raw": "03-bank-feeds.md#connecting-a-bank",
+      "hybrid convex / raw+raw": "03-bank-feeds.md#connecting-a-bank",
+      "hybrid convex / rewritten+raw (production)": "03-bank-feeds.md#connecting-a-bank",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "03-bank-feeds.md#connecting-a-bank"
+    },
+    "T-1034": {
+      "gold": [
+        "07-api-and-webhooks.md#webhooks"
+      ],
+      "bm25 / raw": "07-api-and-webhooks.md#webhooks",
+      "bm25 / rewritten": "07-api-and-webhooks.md#webhooks",
+      "dense / raw": "07-api-and-webhooks.md#webhooks",
+      "dense / rewritten": "07-api-and-webhooks.md#webhooks",
+      "hybrid RRF / raw+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid RRF / rewritten+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / raw+raw": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / rewritten+raw (production)": "07-api-and-webhooks.md#webhooks",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "07-api-and-webhooks.md#webhooks"
+    },
+    "T-1035": {
+      "gold": [
+        "05-data-imports.md#required-columns-client-import"
+      ],
+      "bm25 / raw": "05-data-imports.md#required-columns-client-import",
+      "bm25 / rewritten": "05-data-imports.md#required-columns-client-import",
+      "dense / raw": "05-data-imports.md#required-columns-client-import",
+      "dense / rewritten": "05-data-imports.md#required-columns-client-import",
+      "hybrid RRF / raw+raw": "05-data-imports.md#required-columns-client-import",
+      "hybrid RRF / rewritten+raw": "05-data-imports.md#required-columns-client-import",
+      "hybrid convex / raw+raw": "05-data-imports.md#required-columns-client-import",
+      "hybrid convex / rewritten+raw (production)": "05-data-imports.md#required-columns-client-import",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "05-data-imports.md#required-columns-client-import"
+    },
+    "T-1036": {
+      "gold": [
+        "02-invoicing.md#payment-details"
+      ],
+      "bm25 / raw": "02-invoicing.md#payment-details",
+      "bm25 / rewritten": "02-invoicing.md#payment-details",
+      "dense / raw": "02-invoicing.md#payment-details",
+      "dense / rewritten": "02-invoicing.md#payment-details",
+      "hybrid RRF / raw+raw": "02-invoicing.md#payment-details",
+      "hybrid RRF / rewritten+raw": "02-invoicing.md#payment-details",
+      "hybrid convex / raw+raw": "02-invoicing.md#payment-details",
+      "hybrid convex / rewritten+raw (production)": "02-invoicing.md#payment-details",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "02-invoicing.md#payment-details"
+    },
+    "T-1037": {
+      "gold": [
+        "07-api-and-webhooks.md#environments"
+      ],
+      "bm25 / raw": "07-api-and-webhooks.md#environments",
+      "bm25 / rewritten": "07-api-and-webhooks.md#environments",
+      "dense / raw": "07-api-and-webhooks.md#environments",
+      "dense / rewritten": "07-api-and-webhooks.md#environments",
+      "hybrid RRF / raw+raw": "07-api-and-webhooks.md#environments",
+      "hybrid RRF / rewritten+raw": "07-api-and-webhooks.md#environments",
+      "hybrid convex / raw+raw": "07-api-and-webhooks.md#environments",
+      "hybrid convex / rewritten+raw (production)": "07-api-and-webhooks.md#environments",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "07-api-and-webhooks.md#environments"
+    },
+    "T-1038": {
+      "gold": [
+        "06-reports-and-exports.md#downloading-a-report"
+      ],
+      "bm25 / raw": "06-reports-and-exports.md#downloading-a-report",
+      "bm25 / rewritten": "06-reports-and-exports.md#downloading-a-report",
+      "dense / raw": "06-reports-and-exports.md#downloading-a-report",
+      "dense / rewritten": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid RRF / raw+raw": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid RRF / rewritten+raw": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid convex / raw+raw": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid convex / rewritten+raw (production)": "06-reports-and-exports.md#downloading-a-report",
+      "hybrid convex / rewritten+raw + area boost 0.15 (ablation)": "06-reports-and-exports.md#downloading-a-report"
+    }
+  }
+}

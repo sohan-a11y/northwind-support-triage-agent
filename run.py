@@ -39,7 +39,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--input", required=True, help="tickets file (.json / .jsonl / .csv) with tickets.json fields")
     p.add_argument("--output", default="results/results.json", help="results JSON (a .csv twin is also written)")
     p.add_argument("--samples", type=int, default=3, help="self-consistency passes per ticket (1 = fastest)")
-    p.add_argument("--retrieval-mode", choices=["bm25", "full_kb"], default="bm25", help="context for drafting")
+    p.add_argument("--retrieval-mode", choices=["hybrid", "bm25", "dense", "full_kb"], default="hybrid", help="context for drafting")
     p.add_argument("--triage-kb", choices=["full", "retrieved"], default="full", help="KB inside triage prompt")
     p.add_argument("--no-judge", action="store_true", help="skip the LLM grounding judge (deterministic check stays)")
     p.add_argument("--no-cache", action="store_true", help="bypass the local response cache")
@@ -65,7 +65,7 @@ async def main_async(a: argparse.Namespace) -> int:
     pipe = Pipeline(s)
     if not a.quiet:
         print(f"run {pipe.run_id} | {len(tickets)} tickets | model={s.primary_model} "
-              f"fallbacks={s.fallback_models or 'none'} samples={s.samples} retrieval={s.retrieval_mode}",
+              f"fallbacks={s.fallback_models or 'none'} samples={s.samples} retrieval={pipe.retrieval_label}",
               file=sys.stderr)
 
     def progress(r):
@@ -89,7 +89,7 @@ async def main_async(a: argparse.Namespace) -> int:
     meta = {
         "run_id": pipe.run_id, "input": a.input, "n_tickets": len(tickets), "input_errors": errors,
         "model": s.primary_model, "fallback_models": s.fallback_models, "samples": s.samples,
-        "retrieval_mode": s.retrieval_mode, "triage_kb_mode": s.triage_kb_mode, "judge": s.use_judge,
+        "retrieval_mode": pipe.retrieval_label, "triage_kb_mode": s.triage_kb_mode, "judge": s.use_judge,
         "versions": pipe.versions, "wall_seconds": round(wall, 1), "usage": usage,
         "summary": {
             "actions": dict(Counter(r.action for r in results)),
