@@ -14,7 +14,7 @@ python run.py --input new_tickets.json --output results/new_results.json
 python3 -m venv .venv && source .venv/bin/activate      # Python 3.11+
 pip install -r requirements-dev.txt
 cp .env.example .env                                     # then set OPENCODE_API_KEY=... (never commit .env)
-pytest -q                                                # 34 offline tests, no key needed
+pytest -q                                                # 35 offline tests, no key needed
 python run.py --input data/tickets.json                  # full run: results/results.json + results.csv
 python eval.py --runs 3                                  # accuracy, consistency, calibration, drafts, adversarial checks
 uvicorn server:app --port 8000                           # optional: HTTP API + demo UI at http://localhost:8000

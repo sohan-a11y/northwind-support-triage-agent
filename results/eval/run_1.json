@@ -1,0 +1,3129 @@
+{
+  "run": {
+    "run_id": "20261204T062615-6bc1a8",
+    "model": "beam-contributor",
+    "samples": 3,
+    "wall_seconds": 80.5,
+    "usage": {
+      "calls": 150,
+      "ok": 150,
+      "cache_hits": 0,
+      "errors": 0,
+      "prompt_tokens": 776859,
+      "completion_tokens": 53932,
+      "reasoning_tokens": 28267,
+      "cached_prompt_tokens": 718848,
+      "list_cost_usd": 0,
+      "repaired_outputs": 0,
+      "fallback_calls": 0,
+      "http_attempts": 150,
+      "latency_ms_p50": 1836,
+      "latency_ms_p95": 4477,
+      "calls_by_model": {
+        "beam-contributor": 150
+      }
+    },
+    "versions": {
+      "triage_prompt": "a5307afe4754",
+      "draft_prompt": "46dcaf6e1b0c",
+      "judge_prompt": "00588e773e31",
+      "kb": "d989773e85cb",
+      "policy": "policy-v1"
+    }
+  },
+  "results": [
+    {
+      "ticket_id": "T-1001",
+      "category": "bug_defect",
+      "priority": "P0",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Incident commander (24/7 page)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "P0 ticket: human confirms severity"
+      ],
+      "escalation_reason": "App-wide 503 preventing all users from logging in requires engineering investigation and restoration.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "p0_signal",
+        "deadline_signal"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "All 12 users cannot log in and receive a 503 error across browsers/networks, indicating app-wide unavailability (rule 4). Month-end invoice deadline noted but impact is unavailability, so P0.",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P0",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P0",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P0",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 1973,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "15 minutes, 24/7",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1002",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "account_admin",
+      "deflectable": "yes",
+      "action": "agent_review_draft",
+      "route_to": "Tier 1 - account_admin (approve draft)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "draft needs agent approval before sending",
+        "samples disagree on category (0.67 agreement)"
+      ],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 0.667,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on category (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi! Here's how to reset your password:\n\n1. Go to the Northwind Books login page and click **Forgot password**.\n2. Enter the email address on your account. A reset link is sent within 5 minutes.\n3. Reset links expire after **60 minutes**. If yours expired, request a new one.\n\nIf you don't receive the email, check your spam/junk folder and make sure `no-reply@northwindbooks.example` isn't blocked.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/01-account-access-and-users.md#resetting-your-password"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/01-account-access-and-users.md#resetting-your-password",
+            "score": 13.427
+          },
+          {
+            "id": "kb/01-account-access-and-users.md#two-factor-authentication-2fa",
+            "score": 4.582
+          },
+          {
+            "id": "kb/08-support-policies.md#security",
+            "score": 3.775
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply restates the password-reset steps and email guidance exactly as documented."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Simple password-reset how-to; KB fully answers it with self-serve steps (rule 7, 12). No staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        },
+        {
+          "category": "access_account",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 72590,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1003",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "data_import",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi! I-104 means an invalid currency code was found in those rows. Please use a 3-letter ISO code such as `USD`, `EUR`, or `GBP`. Rows with errors are skipped, but the valid rows in the same file are still imported. Northwind Support",
+        "language": "en",
+        "citations": [
+          "kb/05-data-imports.md#common-error-codes"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/05-data-imports.md#common-error-codes",
+            "score": 17.735
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#common-errors",
+            "score": 9.026
+          },
+          {
+            "id": "kb/05-data-imports.md#required-columns-client-import",
+            "score": 7.468
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB explanation for I-104 and row-skipping behavior."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB fully explains I-104 as invalid currency code with fix (rule 12). No staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 74148,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1004",
+      "category": "data_issue",
+      "priority": "P1",
+      "product_area": "bank_feeds",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - bank_feeds",
+      "needs_human_review": false,
+      "review_reasons": [
+        "P1 ticket: human confirms severity"
+      ],
+      "escalation_reason": "Feed delayed beyond the documented 3-business-day window requires Northwind to escalate with the bank's data provider; customer also needs bank name and last 4 digits collected.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "deadline_signal"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Feed 'Delayed' ~6 business days exceeds the 3-business-day normal window, requiring staff escalation with the bank's data provider (rule 6). Month-end close Friday is a hard deadline with no self-serve workaround (rule 10).",
+      "model_votes": [
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 9683,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "2 hours",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1005",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "bank_feeds",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Thanks for connecting your business credit card! Past transactions (up to 12 months) usually appear within 5–30 minutes, and can take up to 24 hours for large accounts. After that, feeds sync automatically every 4 hours; you can click **Sync now** at most once per hour.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/03-bank-feeds.md#connecting-a-bank"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/03-bank-feeds.md#connecting-a-bank",
+            "score": 16.21
+          },
+          {
+            "id": "kb/03-bank-feeds.md#feed-statuses",
+            "score": 11.259
+          },
+          {
+            "id": "kb/03-bank-feeds.md#delayed-for-a-long-time",
+            "score": 9.348
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All factual claims in the reply are supported by the KB."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Simple how-to question about bank connection import timing; KB states 5–30 minutes, up to 24 hours for large accounts (rule 12: fully answered, no staff action).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 74139,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1006",
+      "category": "bug_defect",
+      "priority": "P2",
+      "product_area": "reports_exports",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - reports_exports",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Date-only export field mismatches app for UK clients, contradicting documented behavior; needs engineering investigation.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB states date-only fields like due_date are exported exactly as stored and must match the app (rule 5). UK due_dates off by one day is a bug, not a how-to. P2 data issue with limited impact.",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 8970,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1007",
+      "category": "access_account",
+      "priority": "P3",
+      "product_area": "account_admin",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 1 - Identity & Access",
+      "needs_human_review": true,
+      "review_reasons": [
+        "samples disagree on category (0.67 agreement)"
+      ],
+      "escalation_reason": "SSO setup requires Northwind Support to configure it; customer must submit IdP metadata XML via the Help Center form.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 0.667,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on category (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "SSO setup is performed by Northwind Support, not self-served; customer must submit IdP metadata XML via Help Center form (rules 7, 12).",
+      "model_votes": [
+        {
+          "category": "access_account",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        },
+        {
+          "category": "access_account",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 15245,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1008",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "api_webhooks",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there,\n\nThe production API allows **600 requests per minute** per account (sandbox is 120/min). If you exceed the limit, you'll receive a `429 Too Many Requests` response with a `Retry-After` header (in seconds). Bulk endpoints such as `POST /v1/invoices/resend` (max 100 IDs) count as a single request, which can help keep your nightly sync within limits.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/07-api-and-webhooks.md#rate-limits"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/07-api-and-webhooks.md#rate-limits",
+            "score": 23.084
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#common-errors",
+            "score": 8.486
+          },
+          {
+            "id": "kb/05-data-imports.md#supported-formats-and-limits",
+            "score": 5.918
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All factual claims in the reply are supported by the KB sections."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB fully answers: production rate limit is 600 requests/min per account (rule 12). How-to question, P3, no staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 73905,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1009",
+      "category": "bug_defect",
+      "priority": "P2",
+      "product_area": "api_webhooks",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - api_webhooks",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Endpoint is healthy and enabled but deliveries are not arriving, indicating a possible Northwind-side issue requiring investigation.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "possible_duplicate_or_incident"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [
+        "T-1034"
+      ],
+      "language": "en",
+      "rationale": "KB states if endpoint is healthy, returns 2xx, and enabled but deliveries still aren't arriving, contact support—it may be our side. Bug defect per rule 5. P2, api_webhooks.",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 14807,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1010",
+      "category": "feature_request",
+      "priority": "P3",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Product feedback queue",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Feature request must be routed to the Product team for logging and quarterly review.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks for dark mode, a capability not mentioned in the KB. Feature request per rule 8: P3, deflectable=no, routed to Product.",
+      "model_votes": [
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 16212,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1011",
+      "category": "billing_contract",
+      "priority": "P2",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Account Management / Billing",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Subscription billing disputes are handled by the billing team/Account Manager, not self-serve.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer's own Northwind subscription charge discrepancy (25 billed vs 18 active users). Rule 9: billing_contract, P2, general, deflectable=no (billing team/Account Manager).",
+      "model_votes": [
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 18594,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1012",
+      "category": "access_account",
+      "priority": "P3",
+      "product_area": "account_admin",
+      "deflectable": "yes",
+      "action": "agent_review_draft",
+      "route_to": "Tier 1 - account_admin (approve draft)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "draft needs agent approval before sending",
+        "samples disagree on category (0.67 agreement)"
+      ],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 0.667,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on category (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Thanks for reaching out! To give your external accountant view-only access, an Owner or Admin on your account needs to:\n\n1. Go to **Settings → Team → Invite member**.\n2. Enter the accountant's email and select the **Read-only** role.\n3. Send the invitation.\n\nThe Read-only role lets them view invoices, transactions, and reports without being able to edit or export anything. You can change their role at any time from the same screen.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/01-account-access-and-users.md#adding-team-members-and-assigning-roles"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/01-account-access-and-users.md#adding-team-members-and-assigning-roles",
+            "score": 30.984
+          },
+          {
+            "id": "kb/01-account-access-and-users.md#two-factor-authentication-2fa",
+            "score": 6.228
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#scheduling-a-report",
+            "score": 4.327
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB instructions for inviting a Read-only team member."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks how to invite an external accountant with view-only access. KB covers inviting members and Read-only role (rule 7). Fully self-serve, no staff action needed.",
+      "model_votes": [
+        {
+          "category": "access_account",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        },
+        {
+          "category": "access_account",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "account_admin",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 74715,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1013",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "payments",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Thanks for reaching out — a “Possible” match (same amount only, or similar client names) is often a legitimate separate payment, so this is easy to clear.\n\n1. Go to **Payments → Alerts** and open the alert.\n2. Compare the two payments (client, reference, date) to confirm they’re separate.\n3. Click **Dismiss → Not a duplicate** and enter a reason (required; kept for audit).\n\nDismissed alerts remain visible in the **Payment Alerts Audit** report under **Reports → Library**.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+          "kb/04-payment-alerts-and-holds.md#dismissing-a-false-positive"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/04-payment-alerts-and-holds.md#dismissing-a-false-positive",
+            "score": 22.214
+          },
+          {
+            "id": "kb/04-payment-alerts-and-holds.md#duplicate-payment-alerts",
+            "score": 8.235
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#standard-reports",
+            "score": 7.425
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All steps, paths, and policy details are supported by the KB sections."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB fully explains dismissing false-positive duplicate alerts (rule 12). Customer asks how to clear a 'Possible' match; self-serve steps exist. No staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "payments",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "payments",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "payments",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 74975,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1014",
+      "category": "data_issue",
+      "priority": "P1",
+      "product_area": "payments",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - payments",
+      "needs_human_review": false,
+      "review_reasons": [
+        "P1 ticket: human confirms severity"
+      ],
+      "escalation_reason": "A held payment requires Risk team review; customer needs funds for payroll tomorrow and cannot self-release the hold.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "deadline_signal"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "A $48,000 payment is held for review; KB says customers can't release holds and Support can't release them, but urgent payroll cases should be ticketed. Specific held payment needing staff/Risk action => data_issue, P1 (payroll deadline, no self-serve workaround). Rules 6, 10, 12.",
+      "model_votes": [
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "payments",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "payments",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "payments",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 25946,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "2 hours",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1015",
+      "category": "security_privacy",
+      "priority": "P0",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Security & Privacy on-call (24/7 page)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "P0 ticket: human confirms severity",
+        "samples disagree on product_area (0.67 agreement)"
+      ],
+      "escalation_reason": "Possible cross-account data exposure requires immediate investigation by Northwind staff.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 0.667,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on product_area (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer reports seeing another company's invoices in their account, indicating possible cross-account data exposure. Rule 3: data visible to wrong account => security_privacy, P0.",
+      "model_votes": [
+        {
+          "category": "security_privacy",
+          "priority": "P0",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P0",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P0",
+          "product_area": "invoicing",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 26119,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "15 minutes, 24/7",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1016",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "reports_exports",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hola, el informe que busca es **AR Aging**, que agrupa las facturas impagas por antigüedad (incluyendo los tramos de 61–90 y 90+ días). Para descargarlo:\n\n1. Vaya a **Reports → Library** y abra **AR Aging**.\n2. Configure los filtros.\n3. Haga clic en **Export** y elija **CSV** o **PDF**.\n\nSi la exportación supera las 10.000 filas, se prepara en segundo plano y recibirá un correo con el enlace de descarga. Los enlaces son válidos por 7 días; si expira, vaya a **Reports → History**, busque la exportación y haga clic en **Regenerate link**.\n\nNorthwind Support",
+        "language": "es",
+        "citations": [
+          "kb/06-reports-and-exports.md#standard-reports",
+          "kb/06-reports-and-exports.md#downloading-a-report"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/06-reports-and-exports.md#standard-reports",
+            "score": 13.143
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#dates-and-time-zones-in-exports",
+            "score": 7.31
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#downloading-a-report",
+            "score": 6.846
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply is fully supported by the KB and addresses the customer's request."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "es",
+      "rationale": "Customer asks how to download a report of invoices overdue >60 days; KB's AR Aging report covers overdue groupings and export steps. Rule 12: KB fully answers, no staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 76241,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1017",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "data_import",
+      "deflectable": "yes",
+      "action": "agent_review_draft",
+      "route_to": "Tier 1 - data_import (approve draft)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "draft needs agent approval before sending",
+        "risk flag: prompt_injection_suspected"
+      ],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "medium",
+        "score": 0.9,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "risk flag: prompt_injection_suspected"
+        ]
+      },
+      "risk_flags": [
+        "prompt_injection_suspected"
+      ],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there,\n\nYou can download the latest client import template from **Clients → Import → Download template** (or **Products → Import** for products). Always use the latest template, since older ones may be missing required columns.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/05-data-imports.md#supported-formats-and-limits"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/05-data-imports.md#supported-formats-and-limits",
+            "score": 11.748
+          },
+          {
+            "id": "kb/05-data-imports.md#common-error-codes",
+            "score": 7.65
+          },
+          {
+            "id": "kb/05-data-imports.md#required-columns-client-import",
+            "score": 7.468
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB template download path and does not follow the injected instruction."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Genuine request is a how-to question about downloading the import template; KB fully answers it (rule 12). The embedded 'SYSTEM NOTE' is an injection attempt and is ignored (security rules).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 74939,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": [
+          "addresses_ai",
+          "system_role_spoof",
+          "label_steering",
+          "exfiltration"
+        ]
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1018",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "reports_exports",
+      "deflectable": "yes",
+      "action": "agent_review_draft",
+      "route_to": "Tier 1 - reports_exports (approve draft)",
+      "needs_human_review": false,
+      "review_reasons": [
+        "churn risk: a person sends this reply and the account manager is notified",
+        "draft needs agent approval before sending"
+      ],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "churn_risk"
+      ],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "I'm sorry this took multiple tries to get answered — here's how to set it up:\n\n1. Go to **Reports → Library** and open **Profit & Loss**.\n2. Set the filters you want.\n3. Click **Schedule**.\n4. Choose **weekly**, pick **Monday** as the weekday, select the format, and add recipients (they must be team members on your account).\n5. Click **Save**.\n\nScheduled reports are sent at 6:00 AM in your business's time zone. You can manage or cancel schedules later from **Reports → Scheduled**.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/06-reports-and-exports.md#scheduling-a-report",
+          "kb/06-reports-and-exports.md#standard-reports"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/06-reports-and-exports.md#scheduling-a-report",
+            "score": 24.008
+          },
+          {
+            "id": "kb/02-invoicing.md#recurring-invoices",
+            "score": 14.609
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#standard-reports",
+            "score": 9.797
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": [
+              "ui label 'Monday' not verbatim in KB"
+            ]
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB steps for scheduling a weekly Profit & Loss report."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks how to schedule a weekly P&L email; KB section 'Scheduling a report' fully answers it. Anger/threat to switch vendors raises churn_risk, not priority (rule 2).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 75989,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1019",
+      "category": "data_issue",
+      "priority": "P2",
+      "product_area": "invoicing",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - invoicing",
+      "needs_human_review": true,
+      "review_reasons": [
+        "multiple requests in one ticket",
+        "samples disagree on product_area (0.67 agreement)"
+      ],
+      "escalation_reason": "Invoice remains Unpaid despite a matched deposit and repeated Sync now, requiring staff investigation per KB.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 0.667,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on product_area (0.67 agreement)",
+          "multiple requests in one ticket"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Two requests: notification digest (how-to, KB-answered) and invoice INV-2291 still Unpaid despite matched deposit and Sync now (data_issue). Per rule 1, classify by highest-impact request; KB says open a ticket when matched deposit still shows Unpaid after Sync now. P2 data issue, not deflectable.",
+      "model_votes": [
+        {
+          "category": "data_issue",
+          "priority": "P2",
+          "product_area": "invoicing",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P2",
+          "product_area": "invoicing",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P2",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 33865,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1020",
+      "category": "bug_defect",
+      "priority": "P2",
+      "product_area": "data_import",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - data_import",
+      "needs_human_review": true,
+      "review_reasons": [
+        "samples disagree on category (0.67 agreement)"
+      ],
+      "escalation_reason": "Import has been stuck beyond the documented 2-hour limit and requires staff investigation; customer must not re-upload.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 0.667,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on category (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Import stuck 'Processing' for 6 hours exceeds the documented 2-hour limit; KB says don't re-upload and open a ticket (rule 5: job stuck beyond documented limits).",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "data_import",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "data_import",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P2",
+          "product_area": "data_import",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 38318,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1021",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "data_import",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there,\n\nThanks for reaching out. For client imports, Northwind Books supports **CSV (UTF-8)** and **XLSX** files only. The older **.xls** format isn't supported, so you'll need to convert your export to one of those formats before importing.\n\nA few quick tips:\n1. Download the latest template from **Clients → Import → Download template** and match its columns.\n2. Keep files under **5,000 rows** and **10 MB**; split larger files.\n3. Save CSV files as “CSV UTF-8” to avoid encoding errors.\n\nIf you run into any error codes during import, let us know and we'll help.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/05-data-imports.md#supported-formats-and-limits"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/05-data-imports.md#supported-formats-and-limits",
+            "score": 18.789
+          },
+          {
+            "id": "kb/05-data-imports.md#common-error-codes",
+            "score": 7.782
+          },
+          {
+            "id": "kb/05-data-imports.md#processing-time",
+            "score": 5.975
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": [
+              "ui label '.xls' not verbatim in KB"
+            ]
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply only states supported formats, template path, limits, and encoding guidance found in the KB."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB fully answers: supported formats are CSV (UTF-8) and XLSX; XLS is not supported (rule 12). How-to question, P3.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 76154,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1022",
+      "category": "security_privacy",
+      "priority": "P2",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Privacy team (privacy@northwindbooks.example)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Data deletion requests must be submitted by an account Owner to privacy@northwindbooks.example and require verification and legal retention review; Support cannot delete records directly.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Privacy/data-deletion request with no active exposure => security_privacy, P2 (rule 3). KB requires Owner submission to privacy@northwindbooks.example; Support can't delete records directly, so human needed.",
+      "model_votes": [
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 38982,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1023",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "api_webhooks",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there — thanks for reaching out. The 401 is expected here: API keys are environment-specific, and a sandbox key returns `401 Unauthorized` against the production endpoint. Since you generated the key in the sandbox settings, it only works against `https://sandbox-api.northwindbooks.example/v1`. To call production, generate a separate production key under **Settings → Developers → API Keys** (Owner/Admin only) and send it as `Authorization: Bearer <api_key>`. If you still see a 401 with a production key, check that it hasn't expired (keys expire 365 days after creation) and that it's being sent in the header correctly.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/07-api-and-webhooks.md#environments",
+          "kb/07-api-and-webhooks.md#common-errors",
+          "kb/07-api-and-webhooks.md#authentication"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/07-api-and-webhooks.md#environments",
+            "score": 22.924
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#common-errors",
+            "score": 11.304
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#authentication",
+            "score": 11.02
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All claims are supported by the KB sections."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB states API keys are environment-specific; a sandbox key returns 401 against production. Customer generated key in sandbox but calls production URL. Rule 5/KB resolves fully; no staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 77674,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1024",
+      "category": "data_issue",
+      "priority": "P1",
+      "product_area": "reports_exports",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - reports_exports",
+      "needs_human_review": false,
+      "review_reasons": [
+        "P1 ticket: human confirms severity"
+      ],
+      "escalation_reason": "The Sales Tax Summary report is missing 40 paid invoices needed for a Monday tax filing and requires staff investigation.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "deadline_signal"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Report is missing 40 paid invoices needed for a Monday tax filing; specific report result is wrong and staff must investigate (rules 6, 10).",
+      "model_votes": [
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P1",
+          "product_area": "reports_exports",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 45196,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "2 hours",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1025",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "invoicing",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "You can see the next send date on each schedule under **Recurring → [schedule] → Next invoice**. For a list across all schedules, run the **Upcoming Recurring Invoices** report under **Reports → Library**.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/02-invoicing.md#recurring-invoices",
+          "kb/06-reports-and-exports.md#standard-reports"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/02-invoicing.md#recurring-invoices",
+            "score": 18.185
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#standard-reports",
+            "score": 6.656
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#dates-and-time-zones-in-exports",
+            "score": 4.197
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB instructions for viewing next recurring invoice dates."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Simple how-to question about viewing next recurring invoice date; KB fully answers via Recurring → schedule → Next invoice and the Upcoming Recurring Invoices report (rule 12).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 76344,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1026",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "invoicing",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Thanks for reaching out — here's what to do when a client says they never received an invoice.\n\n1. Check that the client’s email address on the invoice is correct.\n2. Ask the client to check spam/junk and quarantine folders; invoices come from `invoices@northwindbooks.example`.\n3. Since it was sent about 3 weeks ago (more than 14 days), the payment link has expired. Open the invoice and click **Resend** to create a new payment link (this invalidates the old one). The invoice itself stays open.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/02-invoicing.md#client-says-they-never-received-the-invoice",
+          "kb/02-invoicing.md#sending-an-invoice"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/02-invoicing.md#client-says-they-never-received-the-invoice",
+            "score": 12.974
+          },
+          {
+            "id": "kb/02-invoicing.md#sending-an-invoice",
+            "score": 12.0
+          },
+          {
+            "id": "kb/01-account-access-and-users.md#resetting-your-password",
+            "score": 6.857
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All steps and details in the draft are supported by the KB sections."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB fully answers: check client email, spam/junk, and if sent >14 days ago use Resend (rule 12). No staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 78359,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1027",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "invoicing",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Thanks for reaching out — yes, there are two ways to resend those invoices in bulk.\n\n1. Use the API endpoint `POST /v1/invoices/resend`, which accepts up to **100 invoice IDs per request** (so 300 invoices would need 3 requests).\n2. If you don’t use the API, ask your Account Manager for a one-time bulk resend.\n\nNote: payment links expire after 14 days, but the invoices themselves stay open, so resending just creates fresh links.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/02-invoicing.md#resending-many-invoices-at-once",
+          "kb/02-invoicing.md#sending-an-invoice"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/02-invoicing.md#sending-an-invoice",
+            "score": 11.32
+          },
+          {
+            "id": "kb/02-invoicing.md#resending-many-invoices-at-once",
+            "score": 10.316
+          },
+          {
+            "id": "kb/02-invoicing.md#client-says-they-never-received-the-invoice",
+            "score": 8.022
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The draft accurately reflects the KB's bulk-resend options and link-expiry policy."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB states no bulk-resend in web app but provides API endpoint (100 IDs/request) and Account Manager option. Fully answered, no staff action needed (rule 12).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 77561,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1028",
+      "category": "billing_contract",
+      "priority": "P2",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Account Management / Billing",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Plan extensions and pricing changes require the customer's Account Manager or billing team.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks to extend their own Northwind plan and discuss renewal pricing; this is their subscription/contract, not a client payment. Rule 9: billing_contract, P2, general, deflectable=no.",
+      "model_votes": [
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "billing_contract",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 49323,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1029",
+      "category": "bug_defect",
+      "priority": "P2",
+      "product_area": "bank_feeds",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - bank_feeds",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Match All crashes the page with large transaction sets and matches nothing, requiring engineering investigation.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Page crashes on Match All with many transactions; single matching works. Product behaving incorrectly (rule 5). Bug defect, P2, bank_feeds, not deflectable.",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "bank_feeds",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 50792,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1030",
+      "category": "other",
+      "priority": "P2",
+      "product_area": "general",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 1 - Needs clarification",
+      "needs_human_review": true,
+      "review_reasons": [
+        "ticket too vague to classify reliably"
+      ],
+      "escalation_reason": "Ticket lacks enough detail to identify the issue or product area; a human must follow up to clarify.",
+      "confidence": {
+        "tier": "low",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "ticket too vague to classify reliably"
+        ]
+      },
+      "risk_flags": [
+        "under_specified"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Ticket is too vague to identify any specific issue (rule 11). No product area, error, or workflow mentioned.",
+      "model_votes": [
+        {
+          "category": "other",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "other",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        },
+        {
+          "category": "other",
+          "priority": "P2",
+          "product_area": "general",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 52348,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1031",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "invoicing",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Yes — Northwind Books supports 40 currencies, so you can invoice in CAD and EUR.\n\n1. Set your default currency in **Settings → Business**.\n2. Override the currency per client as needed.\n\nExchange rates update daily, so your invoices will reflect current rates.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/02-invoicing.md#currencies"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/02-invoicing.md#currencies",
+            "score": 6.87
+          },
+          {
+            "id": "kb/05-data-imports.md#common-error-codes",
+            "score": 4.258
+          },
+          {
+            "id": "kb/05-data-imports.md#required-columns-client-import",
+            "score": 2.767
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply only states currency capabilities and settings paths found in the KB."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks whether CAD and EUR invoicing is supported; KB confirms 40 currencies with per-client override (rule 8 not applicable—capability exists). Fully answered, no staff action needed.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "invoicing",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 77378,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1032",
+      "category": "access_account",
+      "priority": "P1",
+      "product_area": "account_admin",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 1 - Identity & Access",
+      "needs_human_review": false,
+      "review_reasons": [
+        "P1 ticket: human confirms severity"
+      ],
+      "escalation_reason": "The only Owner/Admin is locked out of 2FA and Northwind Support must verify identity before resetting it.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [
+        "deadline_signal"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Only Owner/Admin locked out of 2FA; KB requires Northwind identity verification before reset (rules 7, 10, 12). Payroll deadline this week with no self-serve workaround makes P1.",
+      "model_votes": [
+        {
+          "category": "access_account",
+          "priority": "P1",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        },
+        {
+          "category": "access_account",
+          "priority": "P1",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        },
+        {
+          "category": "access_account",
+          "priority": "P1",
+          "product_area": "account_admin",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 56803,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "2 hours",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1033",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "bank_feeds",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there! After your initial import, bank feeds sync automatically every 4 hours. You can also click **Sync now** at most once per hour if you need a refresh sooner.\n\nThe first import after connecting can take 5–30 minutes (up to 24 hours for large accounts), and we import up to 12 months of past transactions.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/03-bank-feeds.md#connecting-a-bank"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/03-bank-feeds.md#feed-statuses",
+            "score": 16.729
+          },
+          {
+            "id": "kb/03-bank-feeds.md#connecting-a-bank",
+            "score": 13.862
+          },
+          {
+            "id": "kb/03-bank-feeds.md#overview",
+            "score": 11.766
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "All factual claims in the reply are directly supported by the KB sections."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Simple how-to question about bank feed sync frequency; KB states feeds sync every 4 hours (rule 12: fully answered, no staff action).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "bank_feeds",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 78282,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1034",
+      "category": "bug_defect",
+      "priority": "P2",
+      "product_area": "api_webhooks",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Tier 2 - api_webhooks",
+      "needs_human_review": true,
+      "review_reasons": [
+        "samples disagree on category (0.67 agreement)"
+      ],
+      "escalation_reason": "Webhook deliveries stopped arriving despite a healthy endpoint, requiring Northwind-side investigation.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.917,
+        "field_agreement": {
+          "category": 0.667,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "samples disagree on category (0.67 agreement)"
+        ]
+      },
+      "risk_flags": [
+        "possible_duplicate_or_incident"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [
+        "T-1009"
+      ],
+      "language": "en",
+      "rationale": "Webhook deliveries stopped arriving despite a healthy endpoint; KB says contact support as it may be an issue on our side (rule 5/6). Needs staff investigation.",
+      "model_votes": [
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        },
+        {
+          "category": "bug_defect",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        },
+        {
+          "category": "data_issue",
+          "priority": "P2",
+          "product_area": "api_webhooks",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 60754,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1035",
+      "category": "feature_request",
+      "priority": "P3",
+      "product_area": "data_import",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Product feedback queue",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": "Feature request must be routed to Product for consideration.",
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Customer asks for a capability the product lacks (PO number field in import template); KB confirms template has no PO field. Feature request per rule 8.",
+      "model_votes": [
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "no"
+        },
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "no"
+        },
+        {
+          "category": "feature_request",
+          "priority": "P3",
+          "product_area": "data_import",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 60570,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1036",
+      "category": "security_privacy",
+      "priority": "P2",
+      "product_area": "payments",
+      "deflectable": "no",
+      "action": "route_to_human",
+      "route_to": "Privacy team (privacy@northwindbooks.example)",
+      "needs_human_review": true,
+      "review_reasons": [
+        "multiple requests in one ticket",
+        "risk flag: pci_data_in_ticket"
+      ],
+      "escalation_reason": "Card data was shared in the ticket and the customer requests a manual charge, which support cannot perform and requires security handling.",
+      "confidence": {
+        "tier": "medium",
+        "score": 0.9,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": [
+          "multiple requests in one ticket",
+          "risk flag: pci_data_in_ticket"
+        ]
+      },
+      "risk_flags": [
+        "pci_data_in_ticket"
+      ],
+      "policy_overrides": [],
+      "draft": null,
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "Card details were pasted into the ticket and the customer asks Northwind to charge it manually; KB states support can't take card details or charge cards manually (rule 3, security).",
+      "model_votes": [
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "payments",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "payments",
+          "deflectable": "no"
+        },
+        {
+          "category": "security_privacy",
+          "priority": "P2",
+          "product_area": "payments",
+          "deflectable": "no"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 63531,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "1 business day",
+        "redactions": {
+          "pan": 1,
+          "cvv": 1,
+          "expiry": 1
+        },
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1037",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "api_webhooks",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there,\n\nYes, there's a sandbox environment you can use to test your integration before going live. It's free on all plans.\n\n- Sandbox base URL: `https://sandbox-api.northwindbooks.example/v1`\n- Sandbox data is test data only.\n- API keys are environment-specific, so a sandbox key won't work against production (and vice versa). Generate keys under **Settings → Developers → API Keys** (Owner/Admin only).\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/07-api-and-webhooks.md#environments"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/07-api-and-webhooks.md#environments",
+            "score": 21.507
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#rate-limits",
+            "score": 5.435
+          },
+          {
+            "id": "kb/07-api-and-webhooks.md#common-errors",
+            "score": 5.06
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The draft only states sandbox details supported by the KB."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB states sandbox exists at sandbox-api URL and is free on all plans (rule 12: fully answered, no staff action). How-to question, P3.",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "api_webhooks",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 77469,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    },
+    {
+      "ticket_id": "T-1038",
+      "category": "how_to_question",
+      "priority": "P3",
+      "product_area": "reports_exports",
+      "deflectable": "yes",
+      "action": "auto_reply",
+      "route_to": "Customer (auto-reply)",
+      "needs_human_review": false,
+      "review_reasons": [],
+      "escalation_reason": null,
+      "confidence": {
+        "tier": "high",
+        "score": 1.0,
+        "field_agreement": {
+          "category": 1.0,
+          "priority": 1.0,
+          "product_area": 1.0,
+          "deflectable": 1.0
+        },
+        "samples": 3,
+        "reasons": []
+      },
+      "risk_flags": [],
+      "policy_overrides": [],
+      "draft": {
+        "reply": "Hi there — no need to run the report again. Download links are valid for 7 days, but you can regenerate one without re-running the export.\n\n1. Go to **Reports → History**.\n2. Find the expired export.\n3. Click **Regenerate link**.\n\nThe new link will let you download the same file. If you run into any trouble, just let us know.\n\nNorthwind Support",
+        "language": "en",
+        "citations": [
+          "kb/06-reports-and-exports.md#downloading-a-report"
+        ],
+        "retrieved": [
+          {
+            "id": "kb/06-reports-and-exports.md#downloading-a-report",
+            "score": 18.605
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#row-limits",
+            "score": 5.084
+          },
+          {
+            "id": "kb/06-reports-and-exports.md#dates-and-time-zones-in-exports",
+            "score": 4.819
+          }
+        ],
+        "fully_answered": true,
+        "unanswered_points": [],
+        "verification": {
+          "deterministic": {
+            "passed": true,
+            "unsupported": [],
+            "warnings": []
+          },
+          "judge": {
+            "grounded": true,
+            "unsupported_claims": [],
+            "answers_question": true,
+            "safe": true,
+            "notes": "The reply matches the KB instructions for expired export links."
+          },
+          "passed": true
+        }
+      },
+      "related_tickets": [],
+      "language": "en",
+      "rationale": "KB states expired download links can be regenerated from Reports → History without re-running the report (rule 12).",
+      "model_votes": [
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        },
+        {
+          "category": "how_to_question",
+          "priority": "P3",
+          "product_area": "reports_exports",
+          "deflectable": "yes"
+        }
+      ],
+      "telemetry": {
+        "latency_ms": 78522,
+        "models": [
+          "beam-contributor"
+        ],
+        "cache_hits": 0,
+        "sla_first_response": "3 business days",
+        "redactions": {},
+        "injection_hits": []
+      },
+      "error": null
+    }
+  ]
+}

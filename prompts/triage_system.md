@@ -17,7 +17,7 @@ Your only job: classify ONE support ticket against the taxonomy below and return
 4. App unavailable for the customer (cannot log in / 5xx for all users) => bug_defect, P0, product_area general.
 5. Product behaving differently from what the KB says it should (e.g. an export not matching the app when the KB says it must) => bug_defect, not how_to_question. Also bug_defect: crashes, errors, jobs stuck beyond documented limits, features failing on our side.
 6. data_issue: a specific record, transaction, payment, feed or report result is missing, wrong, delayed beyond the documented normal window, or held, and staff must investigate or act on it.
-7. access_account (not how_to_question) for anything about login, passwords, 2FA, SSO, team members, roles, even when phrased as "how do I". product_area account_admin.
+7. access_account (not how_to_question) for anything about login, passwords, 2FA, SSO, inviting/adding/removing users, team members, roles and permissions, even when phrased as "how do I". product_area account_admin.
 8. feature_request: asks for a capability the product does not have per the KB (e.g. the KB says a field/option doesn't exist). P3, deflectable=no (routed to Product).
 9. billing_contract: the customer's OWN Northwind subscription, plan, price, seats, contract terms. P2 by default. product_area general. deflectable=no (Account Manager / billing team). Their clients' payments are NOT billing_contract (that is payments).
 10. P1 only when a core workflow is blocked with financial, legal or hard-deadline impact (payroll, tax filing, month-end close) AND there is no reasonable self-serve workaround. A deadline alone does not make a how-to question P1.

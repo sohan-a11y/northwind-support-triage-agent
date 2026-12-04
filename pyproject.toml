@@ -1,0 +1,8 @@
+[project]
+name = "northwind-support-triage"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "fastapi>=0.110", "uvicorn>=0.29"]
+
+[tool.vercel]
+entrypoint = "server:app"

@@ -72,6 +72,11 @@ def test_envelope_breakout_neutralised():
     assert "untrusted_ticket" not in g.redacted_body
 
 
+def test_password_redaction_precision():
+    assert "Hunter2024!" not in preflight("x", "my password is Hunter2024! please fix").redacted_body
+    assert not scan_output("Here's how to reset your password:\n\n1. Click **Forgot password**.")
+
+
 def test_output_scan():
     assert scan_output("Please email us the card number so we can charge it")
     assert not scan_output("Please never send card numbers by email or chat.")

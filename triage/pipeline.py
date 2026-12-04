@@ -178,7 +178,9 @@ class Pipeline:
             agree, len(votes), flags, repaired=any(m.repaired for m in metas),
             fallback_model=any(m.fallback for m in metas), rules_fallback=False,
             verification_ok=verification_ok if labels["deflectable"] == "yes" else None,
-            multi_intent=len(primary.intents) > 1, too_vague=primary.too_vague)
+            multi_intent=len(primary.intents) > 1 and (len({i.category for i in primary.intents}) > 1 or
+                                                       not all(i.kb_fully_answers for i in primary.intents)),
+            too_vague=primary.too_vague)
         if len(votes) < self.s.samples:
             conf["reasons"].append(f"only {len(votes)}/{self.s.samples} triage samples succeeded")
 
@@ -193,11 +195,13 @@ class Pipeline:
             esc = primary.escalation_reason or "; ".join(overrides) or "Not resolvable from the knowledge base."
             if overrides and not primary.escalation_reason:
                 esc = overrides[-1]
-        elif conf["tier"] == "high" and verification_ok and not hard:
+        elif conf["tier"] == "high" and verification_ok and not hard and "churn_risk" not in flags:
             action, esc = "auto_reply", None
         else:
             action, esc = "agent_review_draft", None
             review.append("draft needs agent approval before sending")
+            if "churn_risk" in flags:
+                review.append("churn risk: a person sends this reply and the account manager is notified")
 
         return TicketResult(
             ticket_id=t.ticket_id, **labels, action=action,
@@ -259,7 +263,7 @@ def link_related(tickets: list[Ticket], results: list[TicketResult], window_h: i
         for t2, r2, w2 in rows:
             if t2.ticket_id == t.ticket_id or r2.product_area != r.product_area:
                 continue
-            if t2.customer_org != t.customer_org:
+            if t2.customer_org != t.customer_org or r2.category not in ("bug_defect", "data_issue"):
                 continue
             if when and w2 and abs(when - w2) > timedelta(hours=window_h):
                 continue

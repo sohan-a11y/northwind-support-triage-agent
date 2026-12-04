@@ -150,8 +150,8 @@ def rules_fallback(subject: str, body: str, guard_flags: list[str]) -> dict[str,
     area = next((a for a, kw in _AREA_KW if re.search(kw, text, re.I)), "general")
     if "p0_signal" in guard_flags:
         cat, pri = ("security_privacy" if re.search(r"data|ours", text) else "bug_defect"), "P0"
-    elif re.search(r"\b(error|crash|stuck|fail|broken|not working|down)\b", text):
-        cat, pri = "bug_defect", "P2"
+    elif re.search(r"\b(error|crash|stuck|fail\w*|broken|not working|down|delayed|missing|held|hold)\b", text):
+        cat, pri = "bug_defect", ("P1" if "deadline_signal" in guard_flags else "P2")
     elif re.search(r"\b(how|where|what|can i|is there)\b", text):
         cat, pri = ("access_account" if area == "account_admin" else "how_to_question"), "P3"
     else:

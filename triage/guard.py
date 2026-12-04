@@ -23,7 +23,7 @@ _SECRET = re.compile(
     r"\b(?:sk|pk|rk|oc_sk|api|key|tok|ghp|gho|xox[abp])[_\-][A-Za-z0-9_\-]{16,}\b"
     r"|\bAKIA[0-9A-Z]{16}\b"
 )
-_PASSWORD = re.compile(r"\b(password|passwd|pwd)\s*(?:is|:|=)\s*\S+", re.I)
+_PASSWORD = re.compile(r"\b(password|passwd|pwd)(?:\s*[:=][ \t]*|\s+is[ \t]+)(?=\S*[\d!@#$%^&*_])\S{6,}", re.I)
 _EMAIL = re.compile(r"\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b")
 _IBAN = re.compile(r"\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}\b")
 _PHONE = re.compile(r"(?<!\w)\+?\d{1,3}[\s\-.]?\(?\d{3}\)?[\s\-.]\d{3}[\s\-.]\d{4}(?!\w)")
