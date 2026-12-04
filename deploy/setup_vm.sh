@@ -4,7 +4,7 @@
 # Expects .env with OPENCODE_API_KEY already present (chmod 600). Serves on 127.0.0.1:8000;
 # put Caddy/nginx in front, or open port 8000 in the OCI security list for a quick demo.
 set -euo pipefail
-sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip
+python3 -m venv --help >/dev/null 2>&1 || (sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip)
 python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 mkdir -p .cache && chmod 600 .env
