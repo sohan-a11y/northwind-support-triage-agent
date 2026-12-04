@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Triage Agent</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1f23;--muted:#667085;--line:#e4e4e0;--accent:#2f5bd3;
+--ok:#1f7a4d;--okbg:#e6f4ec;--warn:#9a6200;--warnbg:#fdf3dc;--bad:#b42318;--badbg:#fdecea;--chip:#eef1f7}
+@media (prefers-color-scheme:dark){:root{--bg:#121316;--panel:#1b1d22;--ink:#e7e8ea;--muted:#9aa1ad;--line:#2c2f36;
+--accent:#7b9cff;--ok:#6fd39c;--okbg:#173325;--warn:#f0c060;--warnbg:#3a2e12;--bad:#ff8a80;--badbg:#3d1a18;--chip:#262a33}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:var(--muted)}
+nav{max-width:1200px;margin:8px auto 0;padding:0 16px;display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1200px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:150px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{margin-top:14px;width:100%;padding:11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.auto_reply{background:var(--okbg);color:var(--ok)}.agent_review_draft{background:var(--warnbg);color:var(--warn)}.route_to_human{background:var(--badbg);color:var(--bad)}
+.high{color:var(--ok)}.medium{color:var(--warn)}.low{color:var(--bad)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.reply{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:6px}
+h3{margin:16px 0 4px;font-size:14px}ul{margin:4px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}tr.click{cursor:pointer}tr.click:hover{background:var(--bg)}
+.scroll{overflow-x:auto}.flag{color:var(--bad)}
+#eval h1{font-size:18px}#eval h2{font-size:16px;margin-top:22px}#eval pre{background:var(--bg);padding:10px;border-radius:8px;overflow:auto;font-size:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Northwind Support Triage &amp; Deflection Agent</h1>
+  <p id="hdr">Classifies tickets, drafts grounded replies from the help center, and routes the rest with a reason.</p>
+</header>
+<nav>
+  <button data-tab="try" class="on">Try a ticket</button>
+  <button data-tab="batch">38-ticket run</button>
+  <button data-tab="eval">Evaluation</button>
+</nav>
+<main>
+<section id="try" class="grid">
+  <div class="card">
+    <label for="sample">Load a sample ticket</label>
+    <select id="sample"><option value="">Write your own…</option></select>
+    <label for="subject">Subject</label><input id="subject" maxlength="300">
+    <label for="body">Body</label><textarea id="body" maxlength="4000"></textarea>
+    <div class="row"><div><label for="channel">Channel</label>
+      <select id="channel"><option>portal</option><option>in_app</option><option>email</option></select></div>
+      <div><label for="org">Customer</label><input id="org" value="Demo Co"></div></div>
+    <button class="btn" id="go">Triage ticket</button>
+    <p class="muted small">Card numbers, tokens and emails are redacted locally before anything reaches the model.</p>
+  </div>
+  <div class="card" id="out"><p class="muted">Results appear here. Try the prompt-injection (T-1017), card-number (T-1036) or Spanish (T-1016) samples.</p></div>
+</section>
+<section id="batch" class="hidden card"><div id="batchMeta" class="muted small"></div><div class="scroll"><table id="tbl"></table></div></section>
+<section id="eval" class="hidden card">Loading…</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let samples=[];
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ ["try","batch","eval"].forEach(t=>$("#"+t).classList.toggle("hidden",t!==b.dataset.tab));if(b.dataset.tab==="batch")loadBatch();if(b.dataset.tab==="eval")loadEval();});
+fetch("api/health").then(r=>r.json()).then(h=>{$("#hdr").textContent+=` Model: ${h.model}.`}).catch(()=>{});
+fetch("api/samples").then(r=>r.json()).then(s=>{samples=s;s.forEach((t,i)=>$("#sample").insertAdjacentHTML("beforeend",`<option value="${i}">${esc(t.ticket_id)} · ${esc(t.subject)}</option>`))});
+$("#sample").onchange=e=>{const t=samples[e.target.value];if(!t)return;$("#subject").value=t.subject;$("#body").value=t.body;$("#channel").value=t.channel;$("#org").value=t.customer_org};
+function render(r){
+ const c=r.confidence;let h=`<div class="chips"><span class="badge ${r.action}">${r.action.replaceAll("_"," ")}</span>
+ <span class="chip">${r.category}</span><span class="chip">${r.priority}</span><span class="chip">${r.product_area}</span><span class="chip">deflectable: ${r.deflectable}</span></div>
+ <p class="small">Route: <b>${esc(r.route_to)}</b> · first-response SLA ${esc(r.telemetry?.sla_first_response||"")} · <span class="${c.tier}">confidence ${c.tier} (${c.score})</span> · ${r.telemetry?.latency_ms??"?"} ms</p>`;
+ if(r.escalation_reason)h+=`<h3>Why a human</h3><p>${esc(r.escalation_reason)}</p>`;
+ if(r.draft){const v=r.draft.verification;h+=`<h3>Draft reply ${v.passed?'<span class="high small">verified</span>':'<span class="low small">failed verification</span>'}</h3><div class="reply">${esc(r.draft.reply)}</div>
+ <p class="small muted">Citations: ${r.draft.citations.map(esc).join(", ")||"none"}</p>`;
+ const u=[...(v.deterministic?.unsupported||[]),...(v.judge?.unsupported_claims||[])];if(u.length)h+=`<ul class="small flag">${u.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;}
+ if(r.risk_flags.length)h+=`<h3>Risk flags</h3><div class="chips">${r.risk_flags.map(f=>`<span class="chip flag">${esc(f)}</span>`).join("")}</div>`;
+ if(r.review_reasons.length)h+=`<h3>Human review ${r.needs_human_review?"required":"optional"}</h3><ul class="small">${r.review_reasons.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ if(r.policy_overrides.length)h+=`<h3>Policy overrides</h3><ul class="small">${r.policy_overrides.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ h+=`<h3>Model rationale</h3><p class="small">${esc(r.rationale)}</p><p class="small muted">Votes: ${r.model_votes.map(v=>Object.values(v).join("/")).join(" · ")}</p>`;
+ return h;}
+$("#go").onclick=async()=>{const b=$("#go");b.disabled=true;b.textContent="Triaging… (3 samples + draft + verify)";
+ try{const res=await fetch("api/triage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tickets:[{ticket_id:"DEMO-1",subject:$("#subject").value,body:$("#body").value,channel:$("#channel").value,customer_org:$("#org").value}]})});
+ const j=await res.json();$("#out").innerHTML=res.ok?render(j.results[0]):`<p class="low">${esc(j.detail||res.statusText)}</p>`;}
+ catch(e){$("#out").innerHTML=`<p class="low">${esc(e)}</p>`}b.disabled=false;b.textContent="Triage ticket";};
+let batchLoaded=false;async function loadBatch(){if(batchLoaded)return;batchLoaded=true;const j=await (await fetch("api/results")).json();const m=j.run;
+ $("#batchMeta").textContent=`Run ${m.run_id} · ${m.model} · ${m.n_tickets} tickets in ${m.wall_seconds}s · actions ${JSON.stringify(m.summary.actions)} · cost $${m.usage.list_cost_usd}`;
+ $("#tbl").innerHTML=`<tr><th>Ticket</th><th>Category</th><th>Pri</th><th>Area</th><th>Defl.</th><th>Action</th><th>Conf.</th><th>Flags</th></tr>`+
+ j.results.map((r,i)=>`<tr class="click" data-i="${i}"><td>${r.ticket_id}</td><td>${r.category}</td><td>${r.priority}</td><td>${r.product_area}</td><td>${r.deflectable}</td>
+ <td><span class="badge ${r.action}">${r.action.replaceAll("_"," ")}</span></td><td class="${r.confidence.tier}">${r.confidence.tier}</td><td class="small">${esc(r.risk_flags.join(", "))}</td></tr>
+ <tr class="hidden" id="d${i}"><td colspan="8">${render(r)}</td></tr>`).join("");
+ document.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>$("#d"+tr.dataset.i).classList.toggle("hidden"));}
+let evalLoaded=false;async function loadEval(){if(evalLoaded)return;evalLoaded=true;const t=await (await fetch("api/eval")).text();$("#eval").innerHTML=window.marked?marked.parse(t):`<pre>${esc(t)}</pre>`;}
+</script>
+</body>
+</html>

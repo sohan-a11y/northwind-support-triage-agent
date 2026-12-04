@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Idempotent setup on an Ubuntu VM (OCI A1/E-series). Run from the repo directory on the VM:
+#   bash deploy/setup_vm.sh
+# Expects .env with OPENCODE_API_KEY already present (chmod 600). Serves on 127.0.0.1:8000;
+# put Caddy/nginx in front, or open port 8000 in the OCI security list for a quick demo.
+set -euo pipefail
+sudo apt-get update -y && sudo apt-get install -y python3-venv python3-pip
+python3 -m venv .venv
+.venv/bin/pip install -q -r requirements.txt
+mkdir -p .cache && chmod 600 .env
+sudo cp deploy/triage.service /etc/systemd/system/triage.service
+sudo sed -i "s#/home/ubuntu/support-triage-agent#$(pwd)#g; s#User=ubuntu#User=$(whoami)#" /etc/systemd/system/triage.service
+sudo systemctl daemon-reload && sudo systemctl enable --now triage && sleep 2
+curl -fsS http://127.0.0.1:8000/api/health && echo && echo "triage service is up"

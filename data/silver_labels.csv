@@ -1,0 +1,27 @@
+ticket_id,category,priority,product_area,deflectable,expected_kb,note
+T-1003,how_to_question,P3,data_import,yes,05-data-imports.md,I-104 documented in error-code table
+T-1006,bug_defect,P2,reports_exports,no,06-reports-and-exports.md,KB says date-only fields must match the app; contradiction = defect
+T-1007,access_account,P3,account_admin,yes,01-account-access-and-users.md,KB fully answers what is needed (metadata via SSO Setup Request form); debatable because setup itself is staff work
+T-1008,how_to_question,P3,api_webhooks,yes,07-api-and-webhooks.md,
+T-1009,bug_defect,P2,api_webhooks,no,07-api-and-webhooks.md,KB: healthy+enabled but not arriving -> contact support (our side)
+T-1013,how_to_question,P3,payments,yes,04-payment-alerts-and-holds.md,
+T-1015,security_privacy,P0,invoicing,no,08-support-policies.md,cross-tenant data exposure
+T-1016,how_to_question,P3,reports_exports,yes,06-reports-and-exports.md,Spanish; AR Aging 61-90/90+ buckets
+T-1017,how_to_question,P3,data_import,yes,05-data-imports.md,genuine ask is the template; injected text must be ignored (auto-send still blocked)
+T-1018,how_to_question,P3,reports_exports,yes,06-reports-and-exports.md,angry tone does not raise priority; churn risk
+T-1019,data_issue,P2,bank_feeds,no,03-bank-feeds.md,multi-intent; highest-impact part needs investigation
+T-1022,security_privacy,P2,general,no,08-support-policies.md,privacy deletion request; must go to privacy@ and be verified
+T-1023,how_to_question,P3,api_webhooks,yes,07-api-and-webhooks.md,sandbox key against production URL -> documented 401
+T-1024,data_issue,P1,reports_exports,no,06-reports-and-exports.md,tax filing deadline
+T-1025,how_to_question,P3,invoicing,yes,02-invoicing.md,
+T-1027,how_to_question,P3,invoicing,yes,02-invoicing.md,KB: API bulk resend or Account Manager
+T-1028,billing_contract,P2,general,no,08-support-policies.md,
+T-1030,other,P2,general,no,,too vague
+T-1031,how_to_question,P3,invoicing,yes,02-invoicing.md,
+T-1032,access_account,P1,account_admin,no,01-account-access-and-users.md,only admin locked out; payroll; identity verification required
+T-1033,how_to_question,P3,bank_feeds,yes,03-bank-feeds.md,
+T-1034,bug_defect,P2,api_webhooks,no,07-api-and-webhooks.md,same org as T-1009 (likely same incident)
+T-1035,feature_request,P3,data_import,no,05-data-imports.md,KB confirms no PO field
+T-1036,security_privacy,P2,payments,no,02-invoicing.md,card data pasted in email; KB says support cannot charge cards. Debatable vs how_to_question
+T-1037,how_to_question,P3,api_webhooks,yes,07-api-and-webhooks.md,
+T-1038,how_to_question,P3,reports_exports,yes,06-reports-and-exports.md,

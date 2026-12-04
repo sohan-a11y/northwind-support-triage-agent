@@ -1,0 +1,70 @@
+"""Runtime configuration. Everything comes from env vars (optionally a local .env file).
+
+Secrets are only ever read from the environment; nothing here is logged.
+"""
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal .env loader (no dependency). Never overrides real env vars."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_dotenv(ROOT / ".env")
+
+
+def _env(name: str, default: str) -> str:
+    v = os.environ.get(name)
+    return v if v not in (None, "") else default
+
+
+@dataclass
+class Settings:
+    api_key: str = field(default_factory=lambda: os.environ.get("OPENCODE_API_KEY", ""))
+    base_url: str = field(default_factory=lambda: _env("LLM_BASE_URL", "https://opencode.ai/inference/go/openai/v1"))
+    primary_model: str = field(default_factory=lambda: _env("PRIMARY_MODEL", "beam-contributor"))
+    fallback_models: list[str] = field(
+        default_factory=lambda: [m.strip() for m in os.environ.get("FALLBACK_MODELS", "").split(",") if m.strip()]
+    )
+    max_concurrency: int = field(default_factory=lambda: int(_env("LLM_MAX_CONCURRENCY", "4")))
+    reasoning_effort: str = field(default_factory=lambda: _env("LLM_REASONING_EFFORT", "low"))
+    connect_timeout_s: float = 5.0
+    read_timeout_s: float = field(default_factory=lambda: float(_env("LLM_READ_TIMEOUT", "90")))
+    max_retries: int = 4  # per model
+    circuit_fail_threshold: int = 3
+    circuit_cooldown_s: float = 20.0
+    session_id: str = field(default_factory=lambda: _env("LLM_SESSION_ID", "northwind-triage-v1"))
+
+    # pipeline
+    samples: int = 3  # self-consistency passes for Stage A
+    sample_temperature: float = 0.7
+    triage_kb_mode: str = "full"  # full | retrieved  (KB inside triage prompt)
+    retrieval_mode: str = "bm25"  # bm25 | full_kb  (context for drafting)
+    top_k: int = 3
+    use_judge: bool = True
+    use_cache: bool = True
+    cache_path: Path = field(default_factory=lambda: Path(_env("TRIAGE_CACHE", str(ROOT / ".cache" / "state.db"))))
+    chaos_rate: float = 0.0  # fault injection for resilience demos
+
+    data_dir: Path = ROOT / "data"
+    kb_dir: Path = ROOT / "data" / "kb"
+    prompts_dir: Path = ROOT / "prompts"
+
+    @property
+    def models(self) -> list[str]:
+        out = [self.primary_model]
+        out += [m for m in self.fallback_models if m not in out]
+        return out

@@ -1,0 +1,18 @@
+[Unit]
+Description=Northwind support triage agent
+After=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/support-triage-agent
+EnvironmentFile=/home/ubuntu/support-triage-agent/.env
+ExecStart=/home/ubuntu/support-triage-agent/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+MemoryMax=1G
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/ubuntu/support-triage-agent/.cache
+
+[Install]
+WantedBy=multi-user.target
