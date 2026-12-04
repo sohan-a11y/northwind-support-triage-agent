@@ -47,9 +47,9 @@ The model is configured by three environment variables (in `.env` or your shell)
 |---|---|
 | `LLM_API_KEY` | *(required; `OPENCODE_API_KEY` also accepted)* |
 | `LLM_BASE_URL` | `https://opencode.ai/inference/go/openai/v1` |
-| `PRIMARY_MODEL` | `beam-contributor` (Reflection Beam) |
+| `PRIMARY_MODEL` | `iceman-contributor-free` (Iceman Contributor Free) |
 
-**Default, OpenCode Go + Beam ($0).** Create a key at opencode.ai and set `LLM_API_KEY`. Beam trains on request data, so OpenCode only serves it after you opt in under *console → settings → privacy*. This repo redacts card numbers, credentials and contact details locally before any call, but don't send real customer data to a training endpoint.
+**Default, OpenCode Go + Iceman Contributor Free ($0).** Create a key at opencode.ai and set `LLM_API_KEY`. Iceman trains on request data (not zero-retention), so OpenCode only serves it after you opt in under *console → settings → privacy*. This repo redacts card numbers, credentials and contact details locally before any call, but don't send real customer data to a training endpoint.
 
 **Any OpenAI-compatible API**, for example OpenAI itself:
 
@@ -68,7 +68,7 @@ On Windows set the variables first, e.g. `$env:LLM_BASE_URL="http://localhost:11
 
 *Tested:* the local path was run end to end through these same variables against a llama.cpp server (the engine Ollama wraps) on port 11434 with Qwen2.5-3B on CPU. It answers strict JSON-Schema requests with an error, so the client fell back to JSON mode automatically and both tickets were triaged. The card number in T-1036 was redacted before the call, and the 3B model's weaker label on T-1038 sent it to a human rather than to the customer. Expect about 3 minutes per call on a laptop CPU at this prompt size; use a GPU or a hosted model for full runs.
 
-If a provider rejects strict JSON-Schema output, the client automatically falls back to JSON mode and then to prompt-only JSON, and still validates every response. Smaller local models will be less accurate than Beam; the guardrails, policy rules and fail-closed routing still apply.
+If a provider rejects strict JSON-Schema output, the client automatically falls back to JSON mode and then to prompt-only JSON, and still validates every response. Smaller local models will be less accurate than the default; the guardrails, policy rules and fail-closed routing still apply.
 
 Input: `.json` (list or `{"tickets": [...]}`), `.jsonl` or `.csv` with the `tickets.json` fields. Malformed, empty or duplicate records are reported and skipped, never fatal.
 
@@ -78,7 +78,7 @@ Useful flags: `--samples 1` (fastest, no self-consistency) · `--no-cache` · `-
 
 ```
 ticket ──► Guard (local, no network) ──► Stage A: triage ×k ──► Policy engine ──► deflectable? ──no──► route_to_human (+queue, reason, SLA)
-           DLP redaction (Luhn PAN,        Beam, strict JSON       deterministic rules,        │
+           DLP redaction (Luhn PAN,        Iceman, strict JSON     deterministic rules,        │
            CVV, tokens, emails)            schema, temp 0 + k-1    fail-closed votes,          yes
            injection heuristics            sampled passes,         override audit trail        ▼
            risk signals                    full KB in cached                Stage B: hybrid retrieval (BM25 + dense) + cited draft

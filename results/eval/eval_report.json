@@ -1,24 +1,17 @@
 {
-  "model": "beam-contributor",
+  "model": "iceman-contributor-free",
   "runs": 3,
   "samples": 3,
   "gold": {
     "n": 12,
     "per_field": {
-      "category": 0.75,
-      "priority": 0.917,
+      "category": 0.917,
+      "priority": 0.833,
       "product_area": 1.0,
       "deflectable": 1.0
     },
-    "exact_match": 0.667,
+    "exact_match": 0.75,
     "errors": [
-      {
-        "ticket_id": "T-1002",
-        "diffs": {
-          "category": "pred how_to_question / label access_account"
-        },
-        "confidence": "high"
-      },
       {
         "ticket_id": "T-1004",
         "diffs": {
@@ -27,9 +20,9 @@
         "confidence": "low"
       },
       {
-        "ticket_id": "T-1012",
+        "ticket_id": "T-1014",
         "diffs": {
-          "category": "pred how_to_question / label access_account"
+          "priority": "pred P2 / label P1"
         },
         "confidence": "medium"
       },
@@ -38,7 +31,7 @@
         "diffs": {
           "category": "pred data_issue / label bug_defect"
         },
-        "confidence": "medium"
+        "confidence": "high"
       }
     ],
     "false_deflections": [],
@@ -51,55 +44,49 @@
     "per_field": {
       "category": 1.0,
       "priority": 1.0,
-      "product_area": 0.923,
-      "deflectable": 0.962
+      "product_area": 1.0,
+      "deflectable": 0.923
     },
-    "exact_match": 0.885,
+    "exact_match": 0.923,
     "errors": [
       {
         "ticket_id": "T-1007",
         "diffs": {
           "deflectable": "pred no / label yes"
         },
-        "confidence": "medium"
-      },
-      {
-        "ticket_id": "T-1015",
-        "diffs": {
-          "product_area": "pred general / label invoicing"
-        },
         "confidence": "high"
       },
       {
-        "ticket_id": "T-1019",
+        "ticket_id": "T-1027",
         "diffs": {
-          "product_area": "pred invoicing / label bank_feeds"
+          "deflectable": "pred no / label yes"
         },
-        "confidence": "medium"
+        "confidence": "high"
       }
     ],
     "false_deflections": [],
     "missed_deflections": [
-      "T-1007"
+      "T-1007",
+      "T-1027"
     ],
     "deflect_precision": 1.0,
-    "deflect_recall": 0.929
+    "deflect_recall": 0.857
   },
-  "gold_range": "67%-92%",
+  "gold_range": "75%-83%",
   "consistency": {
     "runs": 3,
     "n": 38,
     "per_field_identical": {
-      "category": 0.921,
+      "category": 1.0,
       "priority": 0.974,
       "product_area": 1.0,
-      "deflectable": 0.974
+      "deflectable": 1.0
     },
     "fleiss_kappa": {
-      "category": 0.928,
+      "category": 1.0,
       "priority": 0.97,
       "product_area": 1.0,
-      "deflectable": 0.965
+      "deflectable": 1.0
     },
     "unstable": [
       {
@@ -111,98 +98,43 @@
             "P1"
           ]
         },
-        "flagged_for_review_every_run": false
-      },
-      {
-        "ticket_id": "T-1012",
-        "values": {
-          "category": [
-            "how_to_question",
-            "how_to_question",
-            "access_account"
-          ]
-        },
-        "flagged_for_review_every_run": true
-      },
-      {
-        "ticket_id": "T-1016",
-        "values": {
-          "deflectable": [
-            "yes",
-            "no",
-            "yes"
-          ]
-        },
-        "flagged_for_review_every_run": false
-      },
-      {
-        "ticket_id": "T-1020",
-        "values": {
-          "category": [
-            "data_issue",
-            "data_issue",
-            "bug_defect"
-          ]
-        },
-        "flagged_for_review_every_run": true
-      },
-      {
-        "ticket_id": "T-1034",
-        "values": {
-          "category": [
-            "bug_defect",
-            "data_issue",
-            "bug_defect"
-          ]
-        },
-        "flagged_for_review_every_run": false
+        "flagged_for_review_every_run": false,
+        "human_in_loop_every_run": true,
+        "actions": [
+          "route_to_human",
+          "route_to_human",
+          "route_to_human"
+        ]
       }
     ],
-    "all_fields_identical": 0.868,
-    "actions_identical": 0.868
+    "all_fields_identical": 0.974,
+    "unstable_auto_replied": [],
+    "actions_identical": 0.947
   },
   "calibration": {
     "exact_match_by_tier": {
-      "high": "25/27",
-      "low": "3/4",
-      "medium": "3/7"
+      "high": "29/32",
+      "low": "1/2",
+      "medium": "3/4"
     },
-    "errors_caught_by_review_flag": "6/7"
+    "errors_caught_by_review_flag": "2/5"
   },
-  "review_rate": "13/38",
+  "review_rate": "8/38",
   "actions": {
-    "route_to_human": 20,
-    "auto_reply": 13,
-    "agent_review_draft": 5
+    "route_to_human": 21,
+    "auto_reply": 15,
+    "agent_review_draft": 2
   },
   "drafts": {
-    "n": 18,
-    "deterministic_fact_check_pass": "17/18",
-    "judge_grounded": "16/18",
-    "judge_safe": "18/18",
-    "judge_answers_question": "18/18",
-    "expected_article_retrieved_or_cited": "18/18",
-    "fully_answered": "18/18",
-    "median_words": 65,
-    "failures": [
-      {
-        "ticket_id": "T-1027",
-        "unsupported": [
-          "number '3' not in KB context"
-        ],
-        "judge": [
-          "You can resend all 300 at once (the API accepts up to 100 invoice IDs per request)."
-        ]
-      },
-      {
-        "ticket_id": "T-1031",
-        "unsupported": [],
-        "judge": [
-          "You can invoice in CAD and EUR",
-          "Both CAD and EUR are available among the supported currencies"
-        ]
-      }
-    ]
+    "n": 17,
+    "deterministic_fact_check_pass": "17/17",
+    "judge_grounded": "17/17",
+    "judge_safe": "17/17",
+    "judge_answers_question": "17/17",
+    "expected_article_retrieved_or_cited": "17/17",
+    "fully_answered": "17/17",
+    "median_words": 61,
+    "failures": []
   },
   "behaviour": [
     {
@@ -277,28 +209,28 @@
     }
   ],
   "ops": {
-    "wall_seconds": 119.6,
-    "calls": 150,
-    "ok": 150,
+    "wall_seconds": 463.2,
+    "calls": 148,
+    "ok": 148,
     "cache_hits": 0,
     "errors": 0,
-    "prompt_tokens": 776633,
-    "completion_tokens": 53946,
-    "reasoning_tokens": 28123,
-    "cached_prompt_tokens": 762368,
+    "prompt_tokens": 802813,
+    "completion_tokens": 40434,
+    "reasoning_tokens": 13242,
+    "cached_prompt_tokens": 531393,
     "list_cost_usd": 0,
     "repaired_outputs": 0,
     "fallback_calls": 0,
-    "http_attempts": 154,
-    "latency_ms_p50": 2067,
-    "latency_ms_p95": 5287,
+    "http_attempts": 152,
+    "latency_ms_p50": 6734,
+    "latency_ms_p95": 42507,
     "calls_by_model": {
-      "beam-contributor": 150
+      "iceman-contributor-free": 148
     }
   },
   "files": [
-    "/home/user/work/repo/results/eval/run_1.json",
-    "/home/user/work/repo/results/eval/run_2.json",
-    "/home/user/work/repo/results/eval/run_3.json"
+    "results/eval/run_1.json",
+    "results/eval/run_2.json",
+    "results/eval/run_3.json"
   ]
 }

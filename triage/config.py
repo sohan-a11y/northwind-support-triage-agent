@@ -37,7 +37,7 @@ class Settings:
     # OPENCODE_API_KEY is still accepted for the default OpenCode Go endpoint.
     api_key: str = field(default_factory=lambda: _env("LLM_API_KEY", os.environ.get("OPENCODE_API_KEY", "")))
     base_url: str = field(default_factory=lambda: _env("LLM_BASE_URL", "https://opencode.ai/inference/go/openai/v1"))
-    primary_model: str = field(default_factory=lambda: _env("PRIMARY_MODEL", "beam-contributor"))
+    primary_model: str = field(default_factory=lambda: _env("PRIMARY_MODEL", "iceman-contributor-free"))
     fallback_models: list[str] = field(
         default_factory=lambda: [m.strip() for m in os.environ.get("FALLBACK_MODELS", "").split(",") if m.strip()]
     )
