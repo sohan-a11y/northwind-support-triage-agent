@@ -12,4 +12,4 @@ def test_auth_help_names_provider_and_model_but_not_key(monkeypatch):
     assert s.base_url in msg
     assert s.primary_model in msg
     assert "not a code bug" in msg
-    assert "privacy" in msg
+    assert "Go subscription" in msg

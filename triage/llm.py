@@ -148,6 +148,18 @@ def parse_into(model: Type[BaseModel], text: str) -> BaseModel:
         return model.model_validate_json(cand)
 
 
+def _provider_message(e: "openai.APIStatusError") -> str:
+    """The provider's own reason for a 401/403 (e.g. 'Invalid credential' or 'OpenCode Go
+    subscription required.'), trimmed. Provider error bodies never contain the key."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict):
+        err = body.get("error", body)
+        msg = err.get("message") if isinstance(err, dict) else err
+        if msg:
+            return str(msg)[:200]
+    return "check LLM_API_KEY / model access"
+
+
 # ---------------------------------------------------------------- fault injection
 class ChaosTransport(httpx.AsyncBaseTransport):
     """Randomly injects 429 / 503 / timeouts / malformed bodies. For resilience demos and tests."""
@@ -352,7 +364,7 @@ class LLMClient:
                     raise RuntimeError(f"{model}: output truncated after {attempt} attempts")
                 continue
             except (openai.AuthenticationError, openai.PermissionDeniedError) as e:
-                raise LLMAuthError(f"{e.status_code} from provider (check LLM_API_KEY / model access)") from e
+                raise LLMAuthError(f"{e.status_code} from provider: {_provider_message(e)}") from e
             except openai.APIStatusError as e:
                 txt = f"{e} {getattr(e.response, 'text', '')}".lower()
                 if "response_format" in txt or "json_schema" in txt:

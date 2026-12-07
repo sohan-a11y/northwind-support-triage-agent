@@ -49,7 +49,7 @@ The model is configured by three environment variables (in `.env` or your shell)
 | `LLM_BASE_URL` | `https://opencode.ai/inference/go/openai/v1` |
 | `PRIMARY_MODEL` | `iceman-contributor-free` (Iceman Contributor Free) |
 
-**Default, OpenCode Go + Iceman Contributor Free ($0).** Create a key at opencode.ai and set `LLM_API_KEY`. Iceman trains on request data (not zero-retention), so OpenCode only serves it after you opt in under *console → settings → privacy*. This repo redacts card numbers, credentials and contact details locally before any call, but don't send real customer data to a training endpoint.
+**Default, OpenCode Go + Iceman Contributor Free ($0 per call).** This endpoint needs a key from an OpenCode workspace with an active **OpenCode Go subscription** (a paid monthly plan). Without one, use the OpenAI or Ollama options below, which only change three variables. Set `LLM_API_KEY` to that key. Iceman trains on request data (not zero-retention), so OpenCode only serves it after you opt in under *console → settings → privacy*. This repo redacts card numbers, credentials and contact details locally before any call, but don't send real customer data to a training endpoint.
 
 **Any OpenAI-compatible API**, for example OpenAI itself:
 
@@ -73,7 +73,7 @@ On Windows set the variables first, e.g. `$env:LLM_BASE_URL="http://localhost:11
 The provider rejected the key. That is a key/provider mismatch, not a code bug (the 43 tests and `eval_retrieval.py` run without any key). `run.py` prints where the key was loaded from, plus the provider URL and model. Check, in this order:
 
 1. **The key matches the provider.** An OpenAI or other non-OpenCode key sent to the default OpenCode URL is always rejected. Set `LLM_BASE_URL` and `PRIMARY_MODEL` for your provider (see above).
-2. **OpenCode + Iceman: privacy opt-in.** A new OpenCode key only gets `iceman-contributor-free` after you opt in under *console → settings → privacy*. Or pick another model your key can use with `--model`.
+2. **The default URL is OpenCode Go.** `https://opencode.ai/inference/go/...` only accepts keys from an OpenCode workspace with an active **Go subscription**. A pay-as-you-go OpenCode key is a different plan, and OpenCode's free models answer only inside the OpenCode app itself. Without Go, use any OpenAI-compatible provider instead, for example `LLM_BASE_URL=https://api.openai.com/v1` and `PRIMARY_MODEL=gpt-4.1-mini`, or a local Ollama model.
 3. **No stale key overriding `.env`.** A shell or system `LLM_API_KEY` variable wins over `.env`. On Windows: `Remove-Item Env:LLM_API_KEY`, and `[Environment]::SetEnvironmentVariable('LLM_API_KEY',$null,'User')` to remove it for good.
 4. **The key is current.** A revoked or rotated key gives 401. `.env` is git-ignored on purpose: each machine needs its own copy with a valid key.
 
