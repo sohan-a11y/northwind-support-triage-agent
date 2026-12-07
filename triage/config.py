@@ -4,6 +4,7 @@ Secrets are only ever read from the environment; nothing here is logged.
 """
 from __future__ import annotations
 
+import hashlib
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -12,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 DOTENV_PATH = ROOT / ".env"
-DOTENV_KEYS: set[str] = set()  # names whose value actually came from .env (for clear error messages)
+DOTENV_KEYS: set[str] = set()  # names whose value actually came from .env (not already in the environment)
+_DOTENV_KEYS = DOTENV_KEYS
 
 
 def _load_dotenv(path: Path) -> None:
@@ -91,6 +93,16 @@ class Settings:
         from .provider import resolve
         self.base_url, self.primary_model, self.provider_label = resolve(
             self.api_key, os.environ.get("LLM_BASE_URL"), os.environ.get("PRIMARY_MODEL"))
+
+    def key_hint(self) -> str:
+        """Safe description of the key in use (never the key itself): where it came from,
+        its length and a short hash, so two machines' keys can be compared."""
+        if not self.api_key:
+            return "no key set"
+        name = "LLM_API_KEY" if os.environ.get("LLM_API_KEY") else "OPENCODE_API_KEY"
+        src = f"{ROOT / '.env'}" if name in _DOTENV_KEYS else f"the {name} environment variable"
+        fp = hashlib.sha256(self.api_key.encode()).hexdigest()[:8]
+        return f"from {src}, length {len(self.api_key)}, fingerprint {fp}"
 
     @property
     def models(self) -> list[str]:

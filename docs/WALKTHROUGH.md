@@ -1,7 +1,7 @@
 # Round 2 walkthrough script (10-15 min) + live-extension playbook
 
 ## 0. Before the call (5 min)
-- `source .venv/bin/activate && pytest -q` (43 green, offline).
+- `source .venv/bin/activate && pytest -q` (49 green, offline).
 - `python run.py --input data/tickets.json --samples 1 --no-cache` once to warm the provider. Keep `results/eval/eval_report.md` open.
 - Have open: `triage/pipeline.py` (the flow), `triage/policy.py` (rules), `prompts/triage_system.md`.
 

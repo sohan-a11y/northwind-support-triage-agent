@@ -14,6 +14,7 @@ import time
 from collections import Counter
 
 from triage.config import Settings, key_source
+from triage.diagnose import diagnose
 from triage.io import load_tickets, write_outputs
 from triage.llm import LLMAuthError
 from triage.pipeline import Pipeline
@@ -36,7 +37,9 @@ def build_settings(a: argparse.Namespace) -> Settings:
 
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Classify support tickets, draft grounded replies, route the rest.")
-    p.add_argument("--input", required=True, help="tickets file (.json / .jsonl / .csv) with tickets.json fields")
+    p.add_argument("--input", help="tickets file (.json / .jsonl / .csv) with tickets.json fields")
+    p.add_argument("--check", action="store_true",
+                   help="test the API key, provider and model with one tiny call, explain any problem, then exit")
     p.add_argument("--output", default="results/results.json", help="results JSON (a .csv twin is also written)")
     p.add_argument("--samples", type=int, default=3, help="self-consistency passes per ticket (1 = fastest)")
     p.add_argument("--retrieval-mode", choices=["hybrid", "bm25", "dense", "full_kb"], default="hybrid", help="context for drafting")
@@ -69,8 +72,33 @@ def auth_help(s: Settings, err: Exception) -> str:
     )
 
 
+def print_diagnosis(s: Settings, *, chat: bool) -> bool:
+    ok, lines = diagnose(s, chat=chat)
+    print("\n".join(lines), file=sys.stderr)
+    return ok
+
+
+def print_quick_check(s: Settings) -> bool:
+    """Fail fast, before any ticket is processed, when the key is rejected."""
+    ok, lines = diagnose(s, chat=False)
+    if ok:
+        return True
+    # only stop for a definite problem; a provider that can't list models is not a reason to stop
+    if any("cannot reach" in ln or "is not offered" in ln for ln in lines):
+        print("\n".join(lines) + "\nContinuing anyway (if this is wrong, tickets are routed to a human).",
+              file=sys.stderr)
+        return True
+    print("\n".join(lines), file=sys.stderr)
+    return False
+
+
 async def main_async(a: argparse.Namespace) -> int:
     s = build_settings(a)
+    if a.check:
+        return 0 if print_diagnosis(s, chat=True) else 3
+    if not a.input:
+        print("--input is required (or use --check to test your API key).", file=sys.stderr)
+        return 2
     tickets, errors = load_tickets(a.input)
     for e in errors:
         print(f"[input] {e}", file=sys.stderr)
@@ -80,6 +108,9 @@ async def main_async(a: argparse.Namespace) -> int:
     if not s.api_key:
         print("LLM_API_KEY is not set (set it in your environment or in .env; see README).", file=sys.stderr)
         return 2
+
+    if a.chaos <= 0 and not print_quick_check(s):
+        return 3
 
     pipe = Pipeline(s)
     if not a.quiet:
@@ -100,6 +131,7 @@ async def main_async(a: argparse.Namespace) -> int:
     except LLMAuthError as e:
         print(auth_help(s, e), file=sys.stderr)
         await pipe.aclose()
+        print_diagnosis(s, chat=True)
         return 3
     wall = time.perf_counter() - t0
     usage = pipe.store.run_summary(pipe.run_id)

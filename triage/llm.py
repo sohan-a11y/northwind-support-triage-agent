@@ -364,7 +364,10 @@ class LLMClient:
                     raise RuntimeError(f"{model}: output truncated after {attempt} attempts")
                 continue
             except (openai.AuthenticationError, openai.PermissionDeniedError) as e:
-                raise LLMAuthError(f"{e.status_code} from provider: {_provider_message(e)}") from e
+                raise LLMAuthError(
+                    f"{e.status_code} from provider: {_provider_message(e)}. The key in use "
+                    f"({self.s.key_hint()}) was rejected by {self.s.base_url}. A key set as an environment "
+                    "variable overrides .env; see Troubleshooting in README.md.") from e
             except openai.APIStatusError as e:
                 txt = f"{e} {getattr(e.response, 'text', '')}".lower()
                 if "response_format" in txt or "json_schema" in txt:
