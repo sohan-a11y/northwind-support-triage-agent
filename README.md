@@ -10,6 +10,15 @@ python run.py --input new_tickets.json --output results/new_results.json
 
 ## Setup (about 2 minutes, Python 3.11+)
 
+**Fastest:** run the setup script. It creates `.venv`, installs everything, creates `.env` and asks for your API key (hidden input), then prints the key's length and a short fingerprint so you can check it without showing it.
+
+```bash
+bash setup.sh                    # macOS / Linux
+.\setup.ps1                      # Windows PowerShell
+```
+
+Or do it by hand:
+
 **macOS / Linux**
 
 ```bash
@@ -73,6 +82,17 @@ If a provider rejects strict JSON-Schema output, the client automatically falls 
 Input: `.json` (list or `{"tickets": [...]}`), `.jsonl` or `.csv` with the `tickets.json` fields. Malformed, empty or duplicate records are reported and skipped, never fatal.
 
 Useful flags: `--samples 1` (fastest, no self-consistency) · `--no-cache` · `--retrieval-mode hybrid|bm25|dense|full_kb` · `--no-judge` · `--chaos 0.3` (inject 30% API faults to watch retries/repair work live) · `--concurrency N`.
+
+## Troubleshooting
+
+* **`ModuleNotFoundError: No module named 'langchain_core'`**: the virtual environment isn't active. Run `source .venv/bin/activate` (macOS / Linux) or `.\.venv\Scripts\Activate.ps1` (Windows) from the project folder, in every new terminal. The prompt should start with `(.venv)`. Without activating, use `.venv/bin/python` or `.\.venv\Scripts\python.exe` directly.
+* **`401 from provider`**: the key is missing, wrong or overridden. Check, in this order:
+  1. `.env` is not part of the repository (git ignores it, so a fresh clone has an empty `LLM_API_KEY=`). Put your key on that line, or run the setup script.
+  2. A key set as an environment variable beats `.env`. Look for `LLM_API_KEY` (and `OPENCODE_API_KEY`) in your shell and in the Windows user and system variables, and remove them.
+  3. Compare the key you use with the one that works without showing it: `python -c "import hashlib;from triage.config import Settings;s=Settings();print(len(s.api_key), hashlib.sha256(s.api_key.encode()).hexdigest()[:8], s.base_url, s.models)"` prints its length and the start of its hash. Characters such as `_` and `-` are often changed when a key is copied from a chat window, so copy the `.env` file itself.
+  4. `PRIMARY_MODEL` must be a model your key can use, and `LLM_BASE_URL` must match your provider.
+* **Port already in use**: pick another, e.g. `uvicorn server:app --port 8002`.
+* Never commit `.env` or paste a key into an issue, chat or commit message. Rotate any key that has been shared.
 
 ## Architecture
 
