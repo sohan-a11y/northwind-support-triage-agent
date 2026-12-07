@@ -84,6 +84,13 @@ class Settings:
     data_dir: Path = ROOT / "data"
     kb_dir: Path = ROOT / "data" / "kb"
     prompts_dir: Path = ROOT / "prompts"
+    provider_label: str = ""
+
+    def __post_init__(self) -> None:
+        # Provider follows the key unless LLM_BASE_URL names a different endpoint (see provider.py).
+        from .provider import resolve
+        self.base_url, self.primary_model, self.provider_label = resolve(
+            self.api_key, os.environ.get("LLM_BASE_URL"), os.environ.get("PRIMARY_MODEL"))
 
     @property
     def models(self) -> list[str]:

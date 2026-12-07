@@ -59,10 +59,12 @@ def auth_help(s: Settings, err: Exception) -> str:
         f"  provider URL    : {s.base_url}\n"
         f"  model           : {s.primary_model}\n"
         f"  Fix: the key must belong to the provider above and have access to that model.\n"
-        f"    - The default URL is OpenCode *Go*: the key must come from an OpenCode workspace with an\n"
-        f"      active Go subscription. A pay-as-you-go OpenCode key, or a key from another service, is rejected.\n"
-        f"    - Using your own provider (e.g. OpenAI)? Also set LLM_BASE_URL and PRIMARY_MODEL in .env,\n"
-        f"      e.g. LLM_BASE_URL=https://api.openai.com/v1  PRIMARY_MODEL=gpt-4.1-mini  (see README).\n"
+        f"  provider chosen : {s.provider_label}\n"
+        f"    - OpenAI (sk-proj-...), Anthropic (sk-ant-...), OpenRouter (sk-or-...), Groq (gsk_...) and\n"
+        f"      Gemini (AIza...) keys are detected automatically: just put the key in .env as LLM_API_KEY.\n"
+        f"    - Any other key goes to OpenCode *Go*, which needs a workspace with an active Go subscription.\n"
+        f"      A legacy OpenAI key (plain sk-...) must set LLM_BASE_URL=https://api.openai.com/v1 and\n"
+        f"      PRIMARY_MODEL=gpt-4.1-mini in .env (see README).\n"
         f"    - An LLM_API_KEY environment variable overrides .env; remove it if it holds an old key."
     )
 
@@ -81,7 +83,7 @@ async def main_async(a: argparse.Namespace) -> int:
 
     pipe = Pipeline(s)
     if not a.quiet:
-        print(f"run {pipe.run_id} | {len(tickets)} tickets | model={s.primary_model} "
+        print(f"run {pipe.run_id} | {len(tickets)} tickets | provider={s.provider_label} model={s.primary_model} "
               f"fallbacks={s.fallback_models or 'none'} samples={s.samples} retrieval={pipe.retrieval_label}",
               file=sys.stderr)
 

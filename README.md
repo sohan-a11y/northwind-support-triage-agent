@@ -41,6 +41,19 @@ uvicorn server:app --port 8000   # optional: HTTP API + demo UI at http://localh
 
 ## Run with your own key / model
 
+**Fastest path: paste your key, nothing else.** `Copy-Item .env.example .env` (or `cp`), set `LLM_API_KEY=` to your key, and run. The provider is picked from the key prefix:
+
+| key looks like | provider | default model |
+|---|---|---|
+| `sk-proj-…` | OpenAI | `gpt-4.1-mini` |
+| `sk-ant-…` | Anthropic (OpenAI-compatible endpoint) | `claude-haiku-5-5` |
+| `sk-or-…` | OpenRouter | `openai/gpt-4.1-mini` |
+| `gsk_…` | Groq | `llama-3.3-70b-versatile` |
+| `AIza…` | Google Gemini | `gemini-2.5-flash` |
+| anything else | OpenCode Go (needs a Go subscription) | `iceman-contributor-free` |
+
+`run.py` prints the provider it chose on its first line. The key is only ever sent to that one provider. To override, set the variables below.
+
 The model is configured by three environment variables (in `.env` or your shell); nothing else in the code is provider-specific.
 
 | variable | default |
