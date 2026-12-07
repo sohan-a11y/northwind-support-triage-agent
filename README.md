@@ -10,11 +10,13 @@ python run.py --input new_tickets.json --output results/new_results.json
 
 ## Reviewer quick start (use your own key)
 
+**The default provider is OpenCode Go, which needs a Go subscription. If you don't have one, use any OpenAI-compatible key (second row below): it is three lines of configuration, no code change.**
+
 The key is never stored in the repository: put yours in `.env` (copy `.env.example`). The key, `LLM_BASE_URL` and `PRIMARY_MODEL` must all belong to the same provider:
 
 | your key | in `.env` |
 |---|---|
-| **OpenCode Go** | `LLM_API_KEY=<key>` (leave the other two lines as they are). The free default model needs the privacy opt-in: console > settings > privacy |
+| **OpenCode Go** (needs an OpenCode Go subscription; other OpenCode keys are rejected) | `LLM_API_KEY=<key>` (leave the other two lines as they are). The free default model also needs the privacy opt-in: console > settings > privacy |
 | **OpenAI** | `LLM_API_KEY=sk-...` `LLM_BASE_URL=https://api.openai.com/v1` `PRIMARY_MODEL=gpt-4.1-mini` |
 | **Any OpenAI-compatible API / local Ollama** | `LLM_BASE_URL=...` `PRIMARY_MODEL=...` (Ollama: `LLM_API_KEY=ollama`) |
 
