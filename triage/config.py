@@ -11,19 +11,35 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+DOTENV_PATH = ROOT / ".env"
+DOTENV_KEYS: set[str] = set()  # names whose value actually came from .env (for clear error messages)
+
+
 def _load_dotenv(path: Path) -> None:
     """Minimal .env loader (no dependency). Never overrides real env vars."""
     if not path.exists():
         return
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k not in os.environ:
+            os.environ[k] = v
+            DOTENV_KEYS.add(k)
 
 
-_load_dotenv(ROOT / ".env")
+def key_source() -> str:
+    """Where the API key in use came from, for error messages (never the key itself)."""
+    if os.environ.get("LLM_API_KEY"):
+        return f"{DOTENV_PATH} (LLM_API_KEY)" if "LLM_API_KEY" in DOTENV_KEYS else "the LLM_API_KEY environment variable"
+    if os.environ.get("OPENCODE_API_KEY"):
+        return "the OPENCODE_API_KEY environment variable / .env"
+    return "nowhere (no key set)"
+
+
+_load_dotenv(DOTENV_PATH)
 
 
 def _env(name: str, default: str) -> str:

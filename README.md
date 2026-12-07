@@ -68,6 +68,15 @@ On Windows set the variables first, e.g. `$env:LLM_BASE_URL="http://localhost:11
 
 *Tested:* the local path was run end to end through these same variables against a llama.cpp server (the engine Ollama wraps) on port 11434 with Qwen2.5-3B on CPU. It answers strict JSON-Schema requests with an error, so the client fell back to JSON mode automatically and both tickets were triaged. The card number in T-1036 was redacted before the call, and the 3B model's weaker label on T-1038 sent it to a human rather than to the customer. Expect about 3 minutes per call on a laptop CPU at this prompt size; use a GPU or a hosted model for full runs.
 
+### Getting `401 from provider`?
+
+The provider rejected the key. That is a key/provider mismatch, not a code bug (the 43 tests and `eval_retrieval.py` run without any key). `run.py` prints where the key was loaded from, plus the provider URL and model. Check, in this order:
+
+1. **The key matches the provider.** An OpenAI or other non-OpenCode key sent to the default OpenCode URL is always rejected. Set `LLM_BASE_URL` and `PRIMARY_MODEL` for your provider (see above).
+2. **OpenCode + Iceman: privacy opt-in.** A new OpenCode key only gets `iceman-contributor-free` after you opt in under *console → settings → privacy*. Or pick another model your key can use with `--model`.
+3. **No stale key overriding `.env`.** A shell or system `LLM_API_KEY` variable wins over `.env`. On Windows: `Remove-Item Env:LLM_API_KEY`, and `[Environment]::SetEnvironmentVariable('LLM_API_KEY',$null,'User')` to remove it for good.
+4. **The key is current.** A revoked or rotated key gives 401. `.env` is git-ignored on purpose: each machine needs its own copy with a valid key.
+
 If a provider rejects strict JSON-Schema output, the client automatically falls back to JSON mode and then to prompt-only JSON, and still validates every response. Smaller local models will be less accurate than the default; the guardrails, policy rules and fail-closed routing still apply.
 
 Input: `.json` (list or `{"tickets": [...]}`), `.jsonl` or `.csv` with the `tickets.json` fields. Malformed, empty or duplicate records are reported and skipped, never fatal.
@@ -149,3 +158,17 @@ Offline, no LLM calls. 25 tickets with hand-labelled gold KB sections (`data/ret
 * **Vercel**: `server.py` is a standard FastAPI app. Set `LLM_API_KEY` (or `OPENCODE_API_KEY`) as a project env var; the cache uses `/tmp` there. The serverless bundle skips `fastembed`, so retrieval runs BM25-only there (`/api/health` reports the mode); the VM and Docker image run full hybrid.
 
 See `WRITEUP.md` for the design tradeoffs, scaling and cost notes, and `docs/WALKTHROUGH.md` for the Round 2 script.
+
+
+.\.venv\Scripts\Activate.ps1
+python run.py --input data\tickets.json --samples 1 --no-cache
+
+
+# Failure handling: 30% of API calls fail on purpose
+python run.py --input data\tickets.json --samples 1 --no-cache --chaos 0.3
+
+# Retrieval comparison, no key needed, takes about 50 seconds
+python eval_retrieval.py
+
+# Web UI, then open http://localhost:8002
+uvicorn server:app --port 8002

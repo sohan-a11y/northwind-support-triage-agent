@@ -13,7 +13,7 @@ import sys
 import time
 from collections import Counter
 
-from triage.config import Settings
+from triage.config import Settings, key_source
 from triage.io import load_tickets, write_outputs
 from triage.llm import LLMAuthError
 from triage.pipeline import Pipeline
@@ -50,6 +50,23 @@ def parser() -> argparse.ArgumentParser:
     return p
 
 
+def auth_help(s: Settings, err: Exception) -> str:
+    """Turn a provider 401/403 into a setup message: the code is fine, the key/provider pairing is not."""
+    return (
+        f"Authentication/access error: {err}\n"
+        f"  The provider rejected the API key. This is a configuration problem, not a code bug.\n"
+        f"  key loaded from : {key_source()}\n"
+        f"  provider URL    : {s.base_url}\n"
+        f"  model           : {s.primary_model}\n"
+        f"  Fix: the key must belong to the provider above and have access to that model.\n"
+        f"    - Using the default OpenCode endpoint? Put a current OpenCode key in .env as LLM_API_KEY, and\n"
+        f"      opt in under opencode.ai console -> settings -> privacy (required for iceman-contributor-free).\n"
+        f"    - Using your own provider (e.g. OpenAI)? Also set LLM_BASE_URL and PRIMARY_MODEL in .env,\n"
+        f"      e.g. LLM_BASE_URL=https://api.openai.com/v1  PRIMARY_MODEL=gpt-4.1-mini  (see README).\n"
+        f"    - An LLM_API_KEY environment variable overrides .env; remove it if it holds an old key."
+    )
+
+
 async def main_async(a: argparse.Namespace) -> int:
     s = build_settings(a)
     tickets, errors = load_tickets(a.input)
@@ -79,7 +96,7 @@ async def main_async(a: argparse.Namespace) -> int:
     try:
         results = await pipe.run(tickets, progress)
     except LLMAuthError as e:
-        print(f"Authentication/access error: {e}", file=sys.stderr)
+        print(auth_help(s, e), file=sys.stderr)
         await pipe.aclose()
         return 3
     wall = time.perf_counter() - t0
